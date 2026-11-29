@@ -235,7 +235,7 @@ ai-assistant.js shows the answer and its links in the conversation
 | Error handling | Friendly error texts from one file (`error_messages.py`), JSON errors for the API, the pages 404 and 500 for the browser, and a 10 second timeout in the frontend |
 | Loading state | Placeholder (skeleton) on the admin insights block while the data loads, not yet on the student pages |
 | Automated tests | 51 backend tests for login, logout, progress, quiz, reset, admin insights, the assistant and the error answers |
-| Course Enrollments | Not built |
+| Course Enrollments | Not built, a course is started directly from All Courses or My Courses |
 
 ## Technical main decisions
 
