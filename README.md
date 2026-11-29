@@ -71,21 +71,28 @@ python -m unittest
 
 ## How to test the demo
 
-> **Section in Progress** Describes the planned flow and will be updated when frontend is connected to backend and the admin overview is built.
+The demo runs on your own computer and needs no registration. The login is a mock: type any text into the user name and password fields and choose **Student Login** or **Admin Login**. The role comes from this choice, the text itself is not checked. The two demo users are Alex Liland (student) and Per Håland (admin).
 
-**Today (backend only):** Run `python -m unittest` in the `backend` folder to run all tests. The endpoints can also be tried with a tool like `curl` (see "API endpoints"). The login is a mock without a password, so no registration is needed.
+**Run the automated tests:** `python -m unittest` in the `backend` folder, with the virtual environment active.
 
-**Planned flow in the browser:**
+**Flow in the browser:**
 1. Start the server and open `http://127.0.0.1:5001` (see "Setup and run").
-2. On the login page, choose **student** (Alex Liland).
-3. Open the course overview (the Courses page) and click **Start Learning** on the course "Build Pie Charts with React". The introduction page opens. Click **Start Course** and go through the three tasks.
-4. Take the quiz. All four answers must be correct to pass, and the correct answers are shown after each attempt.
+2. On the login page, choose **Student Login** (Alex Liland).
+3. Open **All Courses** from the profile menu and click **Start Learning** on the course "Build Pie Charts with React". The introduction page opens. Click **Start Course**. In Task 1 and Task 2, open the tab **Task**, click **Submit your answer for demo review**, wait until the answer is approved and use the arrow button to continue. Task 3 is a text to read, so the arrow is active right away and leads to the quiz.
+
+   You can also reach the course in other ways:
+   - **My Courses:** click **Start Course**. As soon as there is progress, the same button reads **Continue Course**, and **Start Learning** on All Courses changes to **Continue Learning**.
+   - **Restart Course:** after the quiz is passed, My Courses shows the section "Passed Courses" with the button **Restart Course**, which starts the course again from the beginning. After three wrong attempts the quiz page offers a **Restart Course** link as well.
+4. Take the quiz. All four answers must be correct to pass, and the correct answers are shown after each attempt. After three wrong attempts the quiz is locked and the course starts again from the beginning.
 5. When the quiz is passed, the button **View Certificate** appears (or use the arrow button at the end of the quiz page). It opens the certificate page.
-6. Go back to the login page, choose **admin** (Per Håland) and check that Alex Liland appears with his progress, the quiz result and the number of attempts (planned, available when the admin overview is built).
+6. Go back to the login page by logging out, choose **Admin Login** (Per Håland) and check that Alex Liland appears with his progress, the step he reached, the quiz result, the number of attempts, the latest score and the time the quiz was passed (UTC).  If you open an admin page without an admin login, for example right after the logout or as a student, only a message with a link to the login is shown.
 
-**Start again from zero:** The progress stays saved in the database, also after the server is stopped. After a full run, the student is at 100 % and the quiz counts as passed. To test the demo again from the beginning, for example as a second reviewer, reset it: stop the server, delete `backend/course_portal.db` and start the server again. The database is created again with the dummy users and the demo course. Until the frontend is connected to the backend, the browser also keeps its own state (quiz attempts and certificate). Clear the site data for `127.0.0.1` in the browser settings to reset it as well.
+**Start again from zero:** The progress is saved in the database and stays after the server is stopped. After a full run, the student is at 100 % and the quiz counts as passed. To test the demo again from the beginning, for example as a second reviewer, there are two ways:
 
-Pages stay reachable without a login on purpose, so that the demo can be tested easily (see "Known limitations").
+- **In the browser:** on My Courses, click **Restart Course** in the section "Passed Courses". This deletes the progress and the quiz attempts of the student in the database.
+- **From scratch:** stop the server, delete `backend/course_portal.db` and start the server again. The database is created again with the dummy users and the demo course.
+
+The browser keeps only three small things on its own, and they are not part of the progress: the bookmarks on All Courses, whether the tutorial on the dashboard is closed, and the chosen theme (light or dark). Clear the site data for `127.0.0.1` in the browser settings to reset these as well.
 
 ## Project structure
 
@@ -93,15 +100,18 @@ Pages stay reachable without a login on purpose, so that the demo can be tested 
 tec1003-first-year-project/
 ├── backend/
 │   ├── README.md
-│   ├── app.py              Flask app: serves the frontend, login, progress, quiz, admin insights & help endpoints
+│   ├── app.py              Flask app: serves the frontend; login, logout, progress, quiz, admin insights & help endpoints; 404, 405 and 500 answers
 │   ├── database.py         SQLite tables and dummy data, created on the first start
+│   ├── error_messages.py   All error texts the backend sends to the frontend, in one place
 │   ├── help_answers.py     Scripted answers and keywords for the AI assistant
 │   ├── progress.py         Rules for steps, progress in percent, the quiz result and the admin overview
 │   ├── quiz_answers.py     Correct answers and the answer check (kept in the backend)
 │   ├── requirements.txt    Python dependencies
 │   ├── test_admin.py       Tests of the admin insights endpoint
+│   ├── test_errors.py      Tests of the 404, 405 and 500 answers
+│   ├── test_help.py        Tests of the AI assistant endpoint
 │   ├── test_helpers.py     Shared setup for the tests (temporary database)
-│   └── test_progress.py    Tests of login, progress, quiz and reset (run all tests with python -m unittest)
+│   └── test_progress.py    Tests of login, logout, progress, quiz and reset (run all tests with python -m unittest)
 ├── frontend/
 │   ├── README.md
 │   ├── pages/              HTML pages (student and admin screens)
@@ -109,7 +119,9 @@ tec1003-first-year-project/
 │   │   ├── variables.css   Design tokens: colors (light and dark), typography, spacing
 │   │   ├── global.css      Base styles
 │   │   ├── components.css  Reusable components (theme toggle, profile menu, AI assistant, footer modals)
-│   │   └── pages.css       Page-specific styles
+│   │   ├── pages.css       Page-specific styles
+│   │   ├── error-page.css  Styles of the 404 and 500 pages and the message on the admin pages without access
+│   │   └── skeleton.css    Placeholder animation while data is loading
 │   ├── js/                 Scripts for the pages (see table below)
 │   └── assets/             Icons and images
 ├── .gitignore
@@ -119,7 +131,7 @@ tec1003-first-year-project/
 
 The `backend/venv/` folder and the database file `backend/course_portal.db` are created during setup and on the first start. Neither is part of the repository.
 
-**Pages** (`frontend/pages/`): `index` (home), `login`, `student-dashboard`, `my-courses`, `courses`, `learning-flow-introduction`, `lesson`, `quiz`, `course-certificate`, `inbox`, `profile`, `admin-dashboard`, `admin-inbox`, `admin-profile`
+**Pages** (`frontend/pages/`): `index` (home), `login`, `student-dashboard`, `my-courses`, `courses`, `learning-flow-introduction`, `lesson`, `quiz`, `course-certificate`, `inbox`, `profile`, `admin-dashboard`, `admin-inbox`, `admin-profile`, `404` and `500` (error pages)
 
 **Scripts** (`frontend/js/`):
 
@@ -128,7 +140,7 @@ The `backend/venv/` folder and the database file `backend/course_portal.db` are 
 | `ai-assistant.js` | AI assistant window: sends questions to `/api/help` and shows the answers, prepared answers for service |
 | `login.js` | Sends the selected student/admin role to the Flask login endpoint |
 | `courses-page.js` | Filters on the course overview |
-| `profile-menu.js` | Profile dropdown menu |
+| `profile-menu.js` | Profile dropdown menu; "Log out" ends the session through the backend |
 | `theme-toggle.js` | Light and dark mode toggle |
 | `footer-modals.js` | Information pop-ups in the footer |
 | `dashboard-tutorial.js` | Tutorial on the student dashboard |
@@ -136,8 +148,10 @@ The `backend/venv/` folder and the database file `backend/course_portal.db` are 
 | `course-progress.js` | Loads and resets course progress through the backend and updates the course card/dashboard |
 | `quiz.js` | Sends selected answers to the backend, shows its score and answer feedback, and uses backend attempts/pass state |
 | `course-certificate.js` | Checks the backend pass state before showing or printing the certificate |
-| `admin-insights.js` | Loads course progress and quiz results for the admin dashboard |
-| `services/` | Shared JSON transport and small API adapters for auth, progress, quiz, help and admin insights |
+| `admin-insights.js` | Loads course progress and quiz results for the admin dashboard and shows a placeholder while they load |
+| `admin-guard.js` | Keeps the admin pages hidden until the backend confirms an admin, otherwise shows only a message with a link to the login |
+| `loading.js` | Marks an area as loading and shows a placeholder (skeleton) if the answer takes longer than 300 ms |
+| `services/` | Shared JSON transport (10 second timeout, friendly error texts) and small API adapters for auth (login, logout, current user), progress, quiz, help and admin insights |
 
 
 ## Architecture and data flow
@@ -150,6 +164,28 @@ The project has two parts with clear responsibilities.
 | **Backend** (`backend/`) | A Flask server that delivers the frontend files and provides data through API endpoints. Flask does not render HTML (no Jinja templates). |
 
 Flask serves the `frontend/` folder as static files. That is why the relative paths in the pages (for example `../css/variables.css`) keep working. Opening the app through `http://127.0.0.1:5001` redirects to the start page.
+
+### How a request travels
+
+```text
+Page script (for example quiz.js)
+        |
+Service (for example quiz.service.js): one small file per topic
+        |
+api-client.js: the only place that calls fetch, waits at most 10 seconds
+        |
+Flask (app.py): checks the session cookie, then the rules (progress.py)
+        |
+SQLite (course_portal.db)
+```
+
+The page scripts never call `fetch` themselves. This keeps the error handling in one place: if the backend does not answer within 10 seconds or the network is down, the user sees a friendly message instead of an empty page.
+
+### Session and errors
+
+- **Session:** `POST /api/login` sets a signed session cookie, and `POST /api/logout` ends the session. Without a session, protected endpoints answer `401` ("Please log in first."). The admin overview answers `403` for students.
+- **Error texts:** All texts the backend sends are kept in one file, `backend/error_messages.py`, and are written for users, not for developers. The status codes and texts are listed in the section "Error messages" of `backend/README.md`.
+- **API and browser:** Errors in the API answer with JSON `{ "error": "..." }`. An unknown page or an unexpected error in the browser shows the page `404.html` or `500.html`.
 
 ### Example: asking the AI assistant a question
 
@@ -190,11 +226,15 @@ ai-assistant.js shows the answer and its links in the conversation
 | Filters on the course overview | Working (will be up for re-evaluation) |
 | Progress tracker on the dashboard | Reads the demo course progress from the backend |
 | Example lesson flow | Frontend lesson content with reached steps saved by the backend |
-| Login | Mock (`login.js`, role selection sets the backend session cookie) |
+| Login and logout | Mock login (`login.js`, the role selection sets the backend session cookie) and a real logout that ends the session in the backend |
+| Access to the admin pages | Hidden until the backend confirms an admin (`admin-guard.js`); the backend answers 401 and 403 |
 | AI assistant | Working with scripted answers from the Flask endpoint `/api/help` |
 | Database (SQLite) | Built: five tables with dummy users and one demo course, created on the first start |
 | Saving course progress and quiz attempts | Connected to the frontend; SQLite is the source of truth |
 | Admin overview of the students | Connected to the admin dashboard insights endpoint |
+| Error handling | Friendly error texts from one file (`error_messages.py`), JSON errors for the API, the pages 404 and 500 for the browser, and a 10 second timeout in the frontend |
+| Loading state | Placeholder (skeleton) on the admin insights block while the data loads, not yet on the student pages |
+| Automated tests | 51 backend tests for login, logout, progress, quiz, reset, admin insights, the assistant and the error answers |
 | Course Enrollments | Not built |
 
 ## Technical main decisions
@@ -206,18 +246,25 @@ ai-assistant.js shows the answer and its links in the conversation
 | Answers stored in `help_answers.py` | New topics are added by copying one entry. No other file needs to change. |
 | Keyword matching on whole words | "tutor" must not match "tutorial". The first matching topic wins, so the order of the list matters. |
 | Empty questions are checked in the frontend and in the backend | The frontend is convenient for the user. The backend protects the endpoint against direct calls. |
-| Mock login with a session cookie | Real authentication is out of scope for this prototype. The signed cookie only tells the backend which dummy user (student or admin) is logged in, so that progress and quiz attempts belong to the right user. Pages stay reachable without a login on purpose, so that the product can be tested easily. The backend still protects its data: without a login, it answers with the message "Please log in first." (status 401). With a real login, the pages themselves would also ask the visitor to log in first. |
+| Mock login with a session cookie | Real authentication is out of scope for this prototype. The signed cookie only tells the backend which dummy user (student or admin) is logged in, so that progress and quiz attempts belong to the right user. The backend protects its data: without a login it answers with the message "Please log in first." (status 401), and the admin overview answers 403 for students. The three admin pages also check the role first and otherwise show only a message with a link to the login (`admin-guard.js`). The student pages stay reachable without a login on purpose, so that the demo can be tested easily. With a real login, they would ask the visitor to log in first as well. |
 | SQLite (`sqlite3` from the Python standard library) | A file-based database needs no separate server, comes with Python and fits a prototype and our level of knowledge. Nothing has to be installed, because the file is created on the first start. |
+| Error texts in one file (`error_messages.py`) | The texts are written for users and can be changed without touching the logic. The frontend relies on one text ("Please log in first."), so a test protects it. |
+| One place for all requests (`api-client.js`) | The timeout, the offline message and the fallback text exist once and not in every script. |
+| Tests for the rules the frontend relies on, not for every line | We test access, progress, the quiz and the error answers. With two people changing the code in parallel, these tests are a safety net. The frontend was checked by hand. |
 
 
 ## Known limitations
 
 - **The AI assistant does not answer on the GitHub Pages preview.** The deployed pages (https://vikrei.github.io/tec1003-first-year-project/frontend/pages/index.html) shows the design and the pages, but GitHub Pages only serves static files and cannot run Flask. There, a question in the assistant window ends with an error message. Run the project locally to use the assistant (see "Setup and run").
 - **The assistant gives prepared answers only.** It matches keywords to a fixed list of topics. Questions outside these topics get a fallback answer with suggested links.
-- **Login is a mock.** There is no real authentication, no password and no real user accounts. The login only chooses one of two dummy users (a student and an admin) from the database. The session cookie is signed with a fixed demo key that is part of the public code, so anyone who reads the code could forge it. This is fine for a demo, but it must be replaced in a real product. Pages stay reachable without a login, but the backend answers "Please log in first." (status 401) when progress or the quiz is requested without one.
+- **Login is a mock.** There is no real authentication, no password and no real user accounts. The login only chooses one of two dummy users (a student and an admin) from the database. The session cookie is signed with a fixed demo key that is part of the public code, so anyone who reads the code could forge it. This is fine for a demo, but it must be replaced in a real product. The student pages stay reachable without a login, but the backend answers "Please log in first." (status 401) when progress or the quiz is requested without one. The admin pages show only a message when there is no admin login.
 - **The course demo uses one seeded student and one course.** The frontend saves reached steps when their pages are opened, checks quiz answers through the backend, and allows a restart that clears course progress and attempts.
 - **Tested setup:** the setup instructions were tested on Linux (Ubuntu) with Python 3.12, using a fresh clone of the repository on 02.11.2026. The Windows and macOS instructions have not been tested yet.
 - **The pages follow the Figma design, but they are not identical.** Some elements exist only in the design, and some details were adapted during development. The reasons are explained in the project report.
+- **The numbers in the cards on the admin dashboard are placeholders.** Only the block with the progress and quiz results of the students is loaded from the backend.
+- **Hiding something in the browser is no protection.** What a visitor may see is decided by the backend (status 401 and 403). The frontend only reacts to its answers.
+- **The course is fixed in the frontend.** The course name used in the requests (`build-pie-charts-react`) appears in several scripts, so a second course would need a small refactoring.
+- **Bookmarks, the tutorial hint and the theme are saved per browser, not per user.**
 
 ## Team, license and branding
 
