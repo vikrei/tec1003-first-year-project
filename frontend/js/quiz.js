@@ -141,7 +141,10 @@ if (form && taskThreeApproved) {
         }
     });
 
-    retryButton.addEventListener("click", clearFeedback);
+    retryButton.addEventListener("click", (event) => {
+        clearFeedback(event);
+        window.scrollTo(0, 0);
+    });
     finishButton?.addEventListener("click", () => {
         if (!finishButton.disabled) window.location.href = "course-certificate.html";
     });
