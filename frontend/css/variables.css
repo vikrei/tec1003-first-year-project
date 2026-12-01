@@ -150,6 +150,14 @@
     --radius-default: 8px;
 }
 
+ /* breakpoint 800px: font sizes grow later than desktop layout (700px) so text lines stay short on tablets */
+@media (min-width: 800px) {
+    :root {
+        --font-size-body: 18px;
+        --font-size-caption: 14px;
+    }
+}
+
 /* =========================
    COLORS — DARK MODE
 ========================== */
@@ -157,7 +165,7 @@
     --color-background-main: #1d0f2d;
     --color-card-background: #32363d;
 
-    --color-text-light-bg: #e7e7e7;
+    --color-text-light-bg: #ffffff; /* was #e7e7e7: contrast too low, only 3.7:1 on secondary-default */
     --color-text-dark-bg: #040000;
 
     --color-primary-default: #e1e3ff;
@@ -197,7 +205,7 @@
     --color-icon-background: #d3d3d3;
 
     --color-black: #000000;
-    --color-white: #dadada;
+    --color-white: #ffffff ; /* was #dadada - contrast adjustment, Figma variable*/
 
     /* Logo and brand colors */
     --color-logo-grey: #383836;
