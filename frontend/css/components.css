@@ -81,6 +81,13 @@
     outline-offset: 2px;
 }
 
+/* larger, invisible click/touch-target */
+.theme-toggle::after {
+    content: "";
+    position: absolute;
+    inset: -14px -4px;
+}
+
 .profile-menu-button {
     width: calc(var(--space-7) + var(--space-4));
     height: calc(var(--space-7) + var(--space-5));
@@ -699,8 +706,6 @@ body.footer-modal-open {
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
-
-    border-top: 1px solid var(--color-divider);
 }
 
 .social-links,

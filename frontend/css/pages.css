@@ -8,6 +8,53 @@
     padding-inline: var(--mobile-page-margin);
 }
 
+/* header: same order on mobile and desktop, wraps instead of squeezing */
+.home-page .site-header {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--space-2) var(--space-4);
+}
+
+.home-page .site-header .theme-toggle {
+    order: 3;
+    margin-left: auto;
+}
+
+.home-page .site-header .header-navigation {
+    order: 4;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* wordmark only when there is enough room next to navigation */
+.home-page .site-header .desktop-wordmark {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .home-page .site-header .desktop-wordmark {
+        display: block;
+    }
+}
+
+/* HEADER LOGIN LINK: stronger than "Help" to guide the user's decision */
+
+.header-login-link {
+    padding: var(--space-1) var(--space-2);
+    font-size: calc(var(--font-size-body) + 2px);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* header can grow when it wraps on narrow screens, so it takes up space 
+instead of floating above the page */
+.home-page .site-header {
+    position: sticky;
+}
+
+body.home-page {
+    padding-top: 0;
+}
 
 /* HERO */
 
@@ -1042,12 +1089,11 @@ main h1 {
 
 .bottom-navigation a {
     padding: var(--space-2);
-    color: var(--color-sub-caption);
-    font-size: var(--font-size-caption);
+    color: var(--color-text-light-bg);
+    font-size: var(--font-size-body);
 }
 
 .bottom-navigation a.active {
-    color: var(--color-primary-default);
     font-weight: var(--font-weight-semibold);
 }
 
@@ -1112,34 +1158,11 @@ main h1 {
 .home-page .platform-offerings { display: none; }
 
 @media (min-width: 700px) {
-    .home-page {
-        padding-top: var(--mobile-header-height);
-    }
-
-    .home-page .site-header {
-        min-height: var(--mobile-header-height);
-        padding: var(--space-3) var(--space-6);
-        background: var(--color-secondary-default);
-    }
-
-    .home-page .logo > img:first-child { height: var(--space-7); }
-
-    .home-page .header-navigation {
-        order: 4;
-        display: flex;
-        align-items: center;
-        gap: var(--space-4);
-    }
 
     .home-page .header-navigation a[aria-current="page"],
     .login-page-body .header-navigation a[aria-current="page"] {
         text-decoration: underline;
         text-underline-offset: var(--space-1);
-    }
-
-    .home-page .theme-toggle {
-        order: 3;
-        margin-left: auto;
     }
 
     .home-page main {
@@ -1249,8 +1272,6 @@ main h1 {
 
     .home-page .platform-offering-grid p {
         padding: var(--space-2);
-        font-size: var(--font-size-caption);
-        line-height: var(--line-height-caption);
     }
 
     .home-page .home-navigation { display: none; }
@@ -1388,7 +1409,7 @@ main h1 {
 
     body { padding-top: var(--desktop-header-height); }
 
-    .home-page { padding-top: var(--desktop-header-height); }
+
     .login-page-body { padding-top: var(--desktop-header-height); }
 
     .site-header .logo > img:first-child {

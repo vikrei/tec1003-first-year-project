@@ -182,6 +182,16 @@ if (taskButtons.length) {
             return;
         }
 
+        // task 3 is only a text to read, so opening it counts as done
+        if (taskNumber === 3 && !approvedTasks.has(3)) {
+            approvedTasks.add(3);
+            try {
+                sessionStorage.setItem(demoApprovalsKey, JSON.stringify([...approvedTasks]));
+            } catch (error) {
+                // keep the approval in memory for this page visit
+            }
+        }
+
         currentTask = taskNumber;
         const lessonPage = document.querySelector(".lesson-page");
         if (lessonPage) lessonPage.classList.toggle("lesson-task-three", taskNumber === 3);

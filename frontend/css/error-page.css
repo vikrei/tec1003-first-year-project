@@ -53,3 +53,20 @@
     margin-top: var(--space-2);
     text-decoration: none;
 }
+
+/* ADMIN ACCESS GUARD */
+
+/* hides the whole admin page until the backend has confirmed an admin */
+.admin-checking {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: var(--space-5) var(--mobile-page-margin);
+}
+
+.admin-checking > :not(.admin-no-access) {
+    display: none;
+}
