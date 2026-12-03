@@ -3578,6 +3578,7 @@ main h1 {
         overflow: hidden;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 3;
+        line-clamp: 3;
         font-size: var(--font-size-caption);
         line-height: var(--line-height-caption);
     }
