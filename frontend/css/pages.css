@@ -8,32 +8,38 @@
     padding-inline: var(--mobile-page-margin);
 }
 
-/* header: same order on mobile and desktop, wraps instead of squeezing */
-.home-page .site-header {
+/* LOGGED-OUT HEADER (home and login page): same order on mobile and desktop, wraps instead of squeezing */
+
+:is(.home-page, .login-page-body) .site-header {
+    position: sticky; /* header can grow when it wraps on narrow screens */
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: var(--space-2) var(--space-4);
 }
 
-.home-page .site-header .theme-toggle {
+body:is(.home-page, .login-page-body) {
+    padding-top: 0;
+}
+
+:is(.home-page, .login-page-body) .site-header .theme-toggle {
     order: 3;
     margin-left: auto;
 }
 
-.home-page .site-header .header-navigation {
+:is(.home-page, .login-page-body) .site-header .header-navigation {
     order: 4;
     display: flex;
     align-items: center;
     gap: var(--space-2);
 }
 
-/* wordmark only when there is enough room next to navigation */
-.home-page .site-header .desktop-wordmark {
+/* wordmark only when there is enough room next to the navigation */
+:is(.home-page, .login-page-body) .site-header .desktop-wordmark {
     display: none;
 }
 
 @media (min-width: 900px) {
-    .home-page .site-header .desktop-wordmark {
+    :is(.home-page, .login-page-body) .site-header .desktop-wordmark {
         display: block;
     }
 }
@@ -44,16 +50,6 @@
     padding: var(--space-1) var(--space-2);
     font-size: calc(var(--font-size-body) + 2px);
     font-weight: var(--font-weight-semibold);
-}
-
-/* header can grow when it wraps on narrow screens, so it takes up space 
-instead of floating above the page */
-.home-page .site-header {
-    position: sticky;
-}
-
-body.home-page {
-    padding-top: 0;
 }
 
 /* HERO */
@@ -1425,14 +1421,6 @@ main h1 {
     .site-header .theme-toggle[aria-checked="true"]::before {
         left: calc(var(--desktop-header-toggle-width) - var(--space-4) - var(--space-2) + var(--space-1));
     }
-
-    .student-page-body .site-header .profile-menu-button,
-    .admin-page .site-header .profile-menu-button {
-        width: var(--desktop-header-avatar-size);
-        height: var(--desktop-header-avatar-size);
-        flex-basis: var(--desktop-header-avatar-size);
-        display: block;
-    }
 }
 
 @media (min-width: 700px) {
@@ -1442,6 +1430,27 @@ main h1 {
 
 /* STUDENT DASHBOARD — DESKTOP */
 @media (min-width: 700px) {
+
+    .student-page-body,
+    .admin-page {
+    --desktop-header-avatar-size: calc(var(--space-7) + var(--space-4)); /* 56px */
+    --desktop-header-height: calc(var(--desktop-header-avatar-size) + var(--space-8)); /* avatar + label + air */
+}
+
+@media (min-width: 1000px) {
+    .student-page-body,
+    .admin-page {
+        --desktop-header-avatar-size: var(--space-9); /* 64px */
+    }
+}
+
+@media (min-width: 1440px) {
+    .student-page-body,
+    .admin-page {
+        --desktop-header-avatar-size: calc(var(--space-9) + var(--space-5)); /* 88px as in Figma */
+    }
+}
+
     .student-page-body .site-header .logo,
     .admin-page .site-header .logo { margin-right: var(--space-7); }
 
@@ -1479,31 +1488,29 @@ main h1 {
     .admin-page .site-header .profile-menu-button {
         order: 4;
         position: relative;
-        width: var(--desktop-header-avatar-size);
-        height: var(--desktop-header-avatar-size);
-        flex-basis: var(--desktop-header-avatar-size);
-        display: block;
+        width: auto;
+        min-width: var(--desktop-header-avatar-size);
+        height: auto;
+        flex-basis: auto;
+        display: flex; /* column layout from components.css: avatar on top, label below */
         overflow: visible;
-        border-radius: 50%;
+        border-radius: 0;
     }
 
     .student-page-body .profile-menu-button img,
     .admin-page .profile-menu-button img {
-        width: 100%;
-        height: 100%;
+        width: var(--desktop-header-avatar-size);
+        height: var(--desktop-header-avatar-size);
+        flex: 0 0 var(--desktop-header-avatar-size);
         border-radius: 50%;
     }
 
     .profile-menu-label {
-        position: absolute;
-        top: calc(100% + var(--space-1));
-        left: 50%;
-        display: block;
-        transform: translateX(-50%);
+        margin-top: var(--space-1);
         white-space: nowrap;
         color: var(--color-text-light-bg);
-        font-size: var(--font-size-caption);
-        line-height: var(--line-height-caption);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
     }
 
     .student-dashboard-body .dashboard-page {
@@ -1716,6 +1723,30 @@ main h1 {
     }
 
     .student-dashboard-body .footer-navigation { justify-content: space-between; }
+}
+
+/* wordmark only when there is enough room next to the navigation (same as logged-out header) */
+.student-page-body .site-header .desktop-wordmark,
+.admin-page .site-header .desktop-wordmark {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .student-page-body .site-header .desktop-wordmark,
+    .admin-page .site-header .desktop-wordmark {
+        display: block;
+    }
+}
+
+/* header content follows the 1440px grid with 64px margins, so the profile dropdown lines up with the avatar */
+@media (min-width: 700px) {
+    .student-page-body .site-header,
+    .admin-page .site-header {
+        padding-inline: max(
+            var(--space-9),
+            calc((100vw - var(--desktop-header-width)) / 2 + var(--space-9))
+        );
+    }
 }
 
 /* =========================

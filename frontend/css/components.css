@@ -17,12 +17,14 @@
 .logo > img:first-child {
     width: auto;
     height: var(--space-7);
+    flex-shrink: 0; /* logo keeps its proportions on very narrow screens */
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: var(--space-3);
+    flex-shrink: 0;
 }
 
 .desktop-wordmark {
@@ -104,8 +106,8 @@
 .profile-menu-label {
     display: block;
     color: var(--color-text-light-bg);
-    font-size: var(--font-size-caption);
-    line-height: var(--line-height-caption);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
     white-space: nowrap;
 }
 

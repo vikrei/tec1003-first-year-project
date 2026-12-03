@@ -1,6 +1,6 @@
 # Highcharts Course Portal
 
-> **Status:** work in progress. This README is the current state of the project (01.11.2026) and will be updated as features are added and changes are made.
+> **Status:** work in progress. This README is the current state of the project (02.12.2026) and will be updated as features are added and changes are made.
 
 Our solution for a responsive course portal for Highsoft's Highcharts learning content. It was built for the TEC1003 First Year Industry Project at Oslo Nye Fagskole 2026.
 
@@ -25,6 +25,10 @@ Their **main motivation** is to learn something new, expand their existing skil
 | Frontend | HTML, CSS, JavaScript (no framework) |
 | Backend | Python with Flask |
 | Database | SQLite (`sqlite3` from the Python standard library), created automatically on first start |
+
+See the data-flow on gitskins:
+
+https://www.gitskins.com/vikrei/tec1003-first-year-project#diagram
 
 ## Setup and run
 
