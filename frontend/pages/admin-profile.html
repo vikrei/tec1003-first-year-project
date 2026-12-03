@@ -22,13 +22,13 @@
     <header class="site-header">
 
         <a href="admin-dashboard.html" class="logo">
-            <img src="../assets/icons/logo.png" alt="Highcharts Course Portal">
-            <img class="desktop-wordmark" src="../assets/images/text-highsoft-logolab.png" alt="">
+            <img class="desktop-wordmark" src="../assets/images/text-highsoft-logolab-white.png" alt="Highsoft">
         </a>
 
         <nav class="admin-header-navigation" aria-label="Admin navigation">
             <a href="admin-dashboard.html">Dashboard</a>
             <a href="admin-inbox.html">Admin Inbox</a>
+            <a href="admin-profile.html" aria-current="page">Profile &amp; Settings</a>
         </nav>
 
         <div class="header-actions">
@@ -37,106 +37,97 @@
             <button type="button" class="profile-menu-button" aria-label="Open admin profile menu" aria-haspopup="menu" aria-expanded="false" aria-controls="account-profile-menu" data-profile-role="admin">
                 <img src="../assets/images/profile-image-admin.png" alt="">
                 <span class="profile-menu-label">Menu</span>
-                <span>Menu</span>
             </button>
         </div>
 
     </header>
 
 
-    <main class="admin-profile-page">
-
-        <a href="admin-dashboard.html" class="back-link">
-            ← Back
-        </a>
-
+    <main class="profile-page admin-profile-page">
+        <a href="admin-dashboard.html" class="back-link">← Back</a>
 
         <section class="profile-header">
-
-            <img
-                src="../assets/images/profile-image-admin.png"
-                alt="Per Håland"
-                class="profile-image"
-            >
-
-            <button type="button" class="change-image-button">
-                Change Image
-            </button>
-
+            <img src="../assets/images/profile-image-admin.png" alt="Per Håland" class="profile-image">
+            <span class="change-image-button">Change Image <span aria-hidden="true">⇧</span></span>
             <h1>Per Håland</h1>
-
-            <p>Admin &amp; Tutor</p>
-
         </section>
 
+        <section class="admin-profile-settings" aria-label="Admin profile and settings">
+            <details class="admin-settings-panel" open>
+                <summary>User management</summary>
+                <div class="admin-settings-panel-content">
+                    <h2 class="admin-settings-subheading">My Account</h2>
+                    <div class="admin-settings-content-list">
+                        <div class="admin-profile-value-row"><span>Name</span><span>Per Håland</span><span class="admin-profile-edit-icon" aria-hidden="true">✎</span></div>
+                        <div class="admin-profile-value-row"><span>E-Mail</span><span>haaland@gmail.com</span><span class="admin-profile-edit-icon" aria-hidden="true">✎</span></div>
+                        <div class="admin-profile-value-row"><span>Mobile</span><span>+47&nbsp; 12&nbsp; 34&nbsp; 56&nbsp; 78</span><span class="admin-profile-edit-icon" aria-hidden="true">✎</span></div>
+                        <div class="admin-profile-value-row"><span>Address</span><span>Teachers Crade 13, 1313 Oberos</span><span class="admin-profile-edit-icon" aria-hidden="true">✎</span></div>
+                    </div>
+                </div>
+            </details>
 
-        <section class="admin-profile-settings">
+            <details class="admin-settings-panel" open>
+                <summary>Course Management</summary>
+                <div class="admin-settings-panel-content">
+                    <h2 class="admin-settings-subheading">My Contracts</h2>
+                    <div class="admin-settings-content-list">
+                        <div class="contract-card"><span>Course Name</span><h3>Introduction to Design Systems</h3><div><span class="contract-status">Signed 19.08.2026</span><span>15 sp&nbsp;&nbsp; Fall 2026</span></div></div>
+                        <div class="contract-card"><span>Course Name</span><h3>UI Foundations</h3><div><span class="contract-status">Signed 19.08.2026</span><span>7.5 sp&nbsp; Fall 2026</span></div></div>
+                    </div>
+                </div>
+            </details>
 
-            <article class="profile-setting">
-                <button type="button">
-                    Account Information
-                </button>
-            </article>
+            <details class="admin-settings-panel" open>
+                <summary>Team Permissions</summary>
+                <div class="admin-settings-panel-content">
+                    <h2 class="admin-settings-subheading">Team Permissions</h2>
+                    <div class="admin-settings-copy">Dorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Ut commodo efficitur neque.</div>
+                </div>
+            </details>
 
-            <article class="profile-setting">
-                <button type="button">
-                    User Management
-                </button>
-            </article>
+            <details class="admin-settings-panel" open>
+                <summary>Platform Settings</summary>
+                <div class="admin-settings-panel-content">
+                    <h2 class="admin-settings-subheading">Platform Settings</h2>
+                    <div class="admin-settings-content-list"><p class="admin-settings-version">App Version 1.0.0.</p><div class="admin-settings-copy">We’re a team dedicated to creating thoughtful solutions that make everyday learning simpler. We put people at the heart of what we do, combining fresh ideas with a commitment to quality. Our goal is to offer you knowledge that can be taken into real world projects and support your career.</div></div>
+                </div>
+            </details>
 
-            <article class="profile-setting">
-                <button type="button">
-                    Course Management
-                </button>
-            </article>
+            <details class="admin-settings-panel" open>
+                <summary>Reports and Analytics</summary>
+                <div class="admin-settings-panel-content">
+                    <h2 class="admin-settings-subheading">Reports and Analytics</h2>
+                    <div class="admin-settings-copy admin-settings-contact">If you have any questions or need support please contact us:<br><br>Mo - Fr 08:00 - 16:00<br>or<br>E-Mail highcharts@graph.no<br>Tel.: 11 22 33 44<br><br>We will normally answer you within 2 business days. You will receive a confirmation via SMS and E-Mail.</div>
+                </div>
+            </details>
 
-            <article class="profile-setting">
-                <button type="button">
-                    Platform Settings
-                </button>
-            </article>
+            <details class="admin-settings-panel" open>
+                <summary>About the App</summary>
+                <div class="admin-settings-panel-content">
+                    <h2 class="admin-settings-subheading">About the App</h2>
+                    <div class="admin-settings-content-list"><p class="admin-settings-version">App Version 1.0.0.</p><div class="admin-settings-copy">We’re a team dedicated to creating thoughtful solutions that make everyday learning simpler. We put people at the heart of what we do, combining fresh ideas with a commitment to quality. Our goal is to offer you knowledge that can be taken into real world projects and support your career.</div></div>
+                </div>
+            </details>
 
-            <article class="profile-setting">
-                <button type="button">
-                    Notifications
-                </button>
-            </article>
+            <details class="admin-settings-panel" open>
+                <summary>Support</summary>
+                <div class="admin-settings-panel-content">
+                    <h2 class="admin-settings-subheading">Support</h2>
+                    <div class="admin-settings-copy admin-settings-contact">If you have any questions or need support please contact us:<br><br>Mo - Fr 08:00 - 16:00<br>or<br>E-Mail highcharts@graph.no<br>Tel.: 11 22 33 44<br><br>We will normally answer you within 2 business days. You will receive a confirmation via SMS and E-Mail.</div>
+                </div>
+            </details>
 
-            <article class="profile-setting">
-                <button type="button">
-                    Security &amp; Access
-                </button>
-            </article>
-
-            <article class="profile-setting">
-                <button type="button">
-                    Support
-                </button>
-            </article>
-
-            <article class="profile-setting">
-                <button type="button">
-                    Terms &amp; Privacy
-                </button>
-            </article>
-
-            <article class="profile-setting">
-                <button type="button">
-                    About the App
-                </button>
-            </article>
-
+            <details class="admin-settings-panel" open>
+                <summary>Terms &amp; Privacy</summary>
+                <div class="admin-settings-panel-content">
+                    <h2 class="admin-settings-subheading">Terms &amp; Privacy</h2>
+                    <div class="admin-settings-copy">Dorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Ut commodo efficitur neque.</div>
+                </div>
+            </details>
         </section>
 
-
-        <button type="button" class="save-profile-button">
-            Save Changes
-        </button>
-
-        <button type="button" class="logout-button" data-logout>
-            Log Out
-        </button>
-
+        <div class="save-profile-button admin-profile-static-button" aria-label="Save Changes">Save Changes</div>
+        <button type="button" class="logout-button" data-logout>Log out</button>
     </main>
 
 

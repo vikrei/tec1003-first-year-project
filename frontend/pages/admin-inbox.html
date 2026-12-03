@@ -22,13 +22,13 @@
     <header class="site-header">
 
         <a href="admin-dashboard.html" class="logo">
-            <img src="../assets/icons/logo.png" alt="Highcharts Course Portal">
-            <img class="desktop-wordmark" src="../assets/images/text-highsoft-logolab.png" alt="">
+            <img class="desktop-wordmark" src="../assets/images/text-highsoft-logolab-white.png" alt="Highsoft">
         </a>
 
         <nav class="admin-header-navigation" aria-label="Admin navigation">
-            <a href="admin-dashboard.html">Dashboard</a>
-            <a href="admin-inbox.html" aria-current="page">Admin Inbox</a>
+            <a href="admin-dashboard.html">Home</a>
+            <a href="admin-inbox.html" aria-current="page">Inbox</a>
+            <a href="admin-profile.html">Profile &amp; Settings</a>
         </nav>
 
         <div class="header-actions">
@@ -37,153 +37,98 @@
             <button type="button" class="profile-menu-button" aria-label="Open admin profile menu" aria-haspopup="menu" aria-expanded="false" aria-controls="account-profile-menu" data-profile-role="admin">
                 <img src="../assets/images/profile-image-admin.png" alt="">
                 <span class="profile-menu-label">Menu</span>
-                <span>Menu</span>
             </button>
         </div>
 
     </header>
 
 
-    <main class="admin-inbox-page">
+    <main class="inbox-page">
+
+        <a href="admin-dashboard.html" class="back-link">
+            ← Back
+        </a>
 
         <section class="page-intro">
-            <h1>Admin Inbox</h1>
-            <p>Manage messages and support requests from learners.</p>
+            <h1>My Inbox</h1>
         </section>
 
+        <section class="new-emails">
 
-        <section class="inbox-tools">
-
-            <div class="inbox-tabs">
-                <button type="button" class="inbox-tab active">
-                    Inbox
-                </button>
-
-                <button type="button" class="inbox-tab">
-                    Sent
-                </button>
-
-                <button type="button" class="inbox-tab">
-                    Archived
-                </button>
+            <div class="section-header">
+                <h2>New E-Mails</h2>
+                <span>2 new E-Mails</span>
             </div>
 
+            <article class="email-item">
+                <span class="email-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg></span>
+                <div class="email-item-content"><h3>Admin Conference Q4 2026</h3><p>admin@highcharts.com</p></div>
+                <time datetime="2026-10-25">25.10.2026</time>
+            </article>
 
-            <div class="inbox-search">
+            <article class="email-item">
+                <span class="email-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg></span>
+                <div class="email-item-content"><h3>Collaboration Workshop</h3><p>teacher@highcharts.com</p></div>
+                <time datetime="2026-10-14">14.10.2026</time>
+            </article>
 
-                <label for="admin-inbox-search">
-                    Search messages
-                </label>
-
-                <input
-                    type="search"
-                    id="admin-inbox-search"
-                    name="admin-inbox-search"
-                    placeholder="Search"
-                >
-
-            </div>
-
-
-            <div class="inbox-filter">
-
-                <label for="message-filter">
-                    Filter
-                </label>
-
-                <select id="message-filter" name="message-filter">
-                    <option value="all">All Messages</option>
-                    <option value="unread">Unread</option>
-                    <option value="students">Students</option>
-                    <option value="support">Support</option>
-                </select>
-
-            </div>
+            <button type="button" class="write-email-button">
+                + Write New E-Mail
+            </button>
 
         </section>
 
+        <section class="all-emails">
 
-        <section class="message-list">
+            <div class="section-header">
+                <h2>All E-Mails</h2>
+                <span>12 E-Mails</span>
+            </div>
 
-            <article class="message-item unread">
-
-                <div class="message-avatar">
-                    AM
-                </div>
-
-                <div class="message-content">
-                    <h2>Alex Morgan</h2>
-
-                    <h3>Problem with course task</h3>
-
-                    <p>
-                        Hi, I am having trouble understanding the requirements
-                        for the current lesson task.
-                    </p>
-                </div>
-
-                <time datetime="2026-10-26T14:30">
-                    14:30
-                </time>
-
+            <article class="email-item">
+                <span class="email-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8v11h18V8z"></path><path d="m7 10 5 4 5-4"></path></svg></span>
+                <div class="email-item-content"><h3>Work Requirement 2 Topic</h3><p>student@gmail.com</p></div>
+                <time datetime="2026-10-14">14.10.2026</time>
             </article>
 
-
-            <article class="message-item">
-
-                <div class="message-avatar">
-                    JS
-                </div>
-
-                <div class="message-content">
-                    <h2>Jamie Smith</h2>
-
-                    <h3>Certificate question</h3>
-
-                    <p>
-                        When will my certificate become available after
-                        completing the final module?
-                    </p>
-                </div>
-
-                <time datetime="2026-10-25">
-                    Yesterday
-                </time>
-
-            </article>
-
-
-            <article class="message-item">
-
-                <div class="message-avatar">
-                    KL
-                </div>
-
-                <div class="message-content">
-                    <h2>Kim Larsen</h2>
-
-                    <h3>Course access</h3>
-
-                    <p>
-                        I cannot access one of my enrolled courses from
-                        the dashboard.
-                    </p>
-                </div>
-
-                <time datetime="2026-10-24">
-                    24 Oct
-                </time>
-
+            <article class="email-item">
+                <span class="email-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8v11h18V8z"></path><path d="m7 10 5 4 5-4"></path></svg></span>
+                <div class="email-item-content"><h3>Documentation Workshop</h3><p>student@gmail.com</p></div>
+                <time datetime="2026-10-14">14.10.2026</time>
             </article>
 
         </section>
 
+        <section class="other-mailboxes">
 
-        <button type="button" class="compose-message-button">
-            + New Message
-        </button>
+            <div class="section-header">
+                <h2>Other Mailboxes</h2>
+                <span>20 E-Mails</span>
+            </div>
+
+            <a href="#" class="mailbox-link">
+                <span>Send</span>
+                <span>11 E-Mails</span>
+            </a>
+
+            <a href="#" class="mailbox-link">
+                <span>Spam</span>
+                <span>2 new E-Mails</span>
+            </a>
+
+            <a href="#" class="mailbox-link">
+                <span>Trash</span>
+                <span>7 E-Mails</span>
+            </a>
+
+        </section>
 
     </main>
+
+
+    <button type="button" class="ask-ai-button">
+        Ask AI
+    </button>
 
 
     <nav class="bottom-navigation" aria-label="Admin navigation">
@@ -222,6 +167,7 @@
 
     </footer>
 
+    <script type="module" src="../js/ai-assistant.js"></script>
     <script src="../js/profile-menu.js" defer></script>
     <script src="../js/theme-toggle.js" defer></script>
     <script src="../js/footer-modals.js" defer></script>

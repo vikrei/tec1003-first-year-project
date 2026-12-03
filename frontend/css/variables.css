@@ -84,6 +84,8 @@
     --desktop-profile-image-size: calc(var(--space-9) + var(--space-4));
     --desktop-header-toggle-width: var(--space-7);
     --desktop-header-logo-height: var(--space-7);
+    --desktop-header-wordmark-width: 150px;
+    --desktop-admin-wordmark-width: 200px;
     --inbox-content-width: calc(var(--desktop-content-max-width) - var(--space-9) * 3 - var(--space-6));
     --login-form-max-width: 384px;
     --page-decoration-width: 408px;

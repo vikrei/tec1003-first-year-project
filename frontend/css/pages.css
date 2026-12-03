@@ -1367,6 +1367,11 @@ main h1 {
         background: var(--color-secondary-default);
     }
 
+    .admin-page .site-header {
+        background: var(--color-text-primary-disabled);
+        color: var(--color-white);
+    }
+
     .login-page-body .site-header {
         min-height: var(--desktop-header-height);
         padding: var(--space-3) var(--space-6);
@@ -1392,7 +1397,12 @@ main h1 {
 
     .site-header .desktop-wordmark {
         display: block;
-        width: auto;
+        width: var(--desktop-header-wordmark-width);
+        height: auto;
+    }
+
+    .admin-page .site-header .desktop-wordmark {
+        width: var(--desktop-admin-wordmark-width);
         height: auto;
     }
 
@@ -1433,11 +1443,11 @@ main h1 {
     }
 
     .admin-page .admin-header-navigation {
-        margin-left: auto;
+        margin-left: 0;
     }
 
     .admin-page .site-header .header-actions {
-        margin-left: 0;
+        margin-left: auto;
     }
 
     .student-page-body .student-header-navigation a,
@@ -2437,6 +2447,148 @@ main h1 {
     align-self: center;
 }
 
+/* ADMIN PROFILE & SETTINGS MOCKUP */
+.admin-profile-page .profile-header > p {
+    display: none;
+}
+
+.admin-profile-settings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+}
+
+.admin-settings-panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-default);
+    background: var(--color-card-background);
+}
+
+.admin-settings-panel > summary {
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: var(--font-size-heading-3);
+    font-weight: var(--font-weight-semibold);
+    list-style: none;
+    cursor: pointer;
+}
+
+.admin-settings-panel > summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-settings-panel > summary::marker {
+    content: "";
+}
+
+.admin-settings-panel > summary::after {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: "";
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform 150ms ease;
+}
+
+.admin-settings-panel[open] > summary::after {
+    transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.admin-settings-panel > summary:focus-visible {
+    outline: 2px solid var(--color-primary-focus);
+    outline-offset: -2px;
+}
+
+.admin-settings-panel-content {
+    padding: 0 var(--space-3) var(--space-3);
+}
+
+.admin-settings-subheading {
+    margin: var(--space-3) var(--space-2) var(--space-2);
+    font-size: var(--font-size-heading-3);
+    line-height: var(--line-height-heading-3);
+}
+
+.admin-settings-content-list {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.admin-profile-value-row {
+    min-height: var(--space-8);
+    padding: var(--space-2) var(--space-3);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border-radius: var(--radius-default);
+    background: var(--color-background-main);
+}
+
+.admin-profile-value-row > span:first-child {
+    grid-column: 1;
+    color: var(--color-sub-caption);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+}
+
+.admin-profile-value-row > span:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    overflow-wrap: anywhere;
+}
+
+.admin-profile-edit-icon {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--color-icon-stroke);
+    font-size: var(--font-size-heading-3);
+}
+
+.admin-settings-copy {
+    padding: var(--space-2);
+    border-radius: var(--radius-default);
+    background: var(--color-background-main);
+}
+
+.admin-settings-version {
+    margin: 0;
+    color: var(--color-sub-caption);
+    font-size: var(--font-size-caption);
+}
+
+.admin-settings-contact {
+    line-height: var(--line-height-body);
+}
+
+.admin-profile-page .contract-card + .contract-card {
+    margin-top: var(--space-1);
+}
+
+.admin-profile-static-button {
+    cursor: default;
+}
+
+.admin-profile-page .change-image-button {
+    cursor: default;
+}
+
+.admin-profile-page .save-profile-button:hover {
+    background-color: var(--color-primary-default);
+}
+
+.admin-profile-page .logout-button {
+    border: 0;
+    color: var(--color-text-light-bg);
+}
+
 /* COURSE INTRODUCTION */
 .course-introduction-page {
     width: min(100%, var(--mobile-content-max-width));
@@ -2794,6 +2946,10 @@ main h1 {
 
     .profile-page .save-profile-button {
         margin-top: var(--space-2);
+    }
+
+    .admin-profile-page .save-profile-button {
+        width: min(100%, var(--profile-menu-width));
     }
 
     .profile-page .logout-button {

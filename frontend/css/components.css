@@ -29,6 +29,13 @@
     display: none;
 }
 
+.admin-page .site-header .desktop-wordmark {
+    display: block;
+    width: auto;
+    height: 32px;
+    object-fit: contain;
+}
+
 .header-actions {
     display: flex;
     align-items: center;
@@ -103,7 +110,12 @@
 }
 
 .admin-page .site-header {
-    background-color: var(--color-primary-hover);
+    background-color: var(--color-text-primary-disabled);
+    color: var(--color-white);
+}
+
+.admin-page .profile-menu-label {
+    color: var(--color-white);
 }
 
 .admin-page .theme-toggle {
