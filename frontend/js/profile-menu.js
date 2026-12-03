@@ -118,18 +118,67 @@ if (profileMenuButton) {
     });
 
     document.addEventListener("click", async (event) => {
-        const logoutLink = event.target.closest("[data-logout]");
-        if (!logoutLink) return;
-
-        // end the session in the backend first, then go to the start page
+        const logoutTrigger = event.target.closest("[data-logout]");
+        if (!logoutTrigger) return;
         event.preventDefault();
-        try {
-            const { logout } = await import("./services/auth.service.js");
-            await logout();
-        } catch (error) {
-            // leave the page anyway, the login starts a fresh session
+
+        let confirmation = document.querySelector(".logout-confirmation-backdrop");
+        if (!confirmation) {
+            confirmation = document.createElement("div");
+            confirmation.className = "logout-confirmation-backdrop";
+            confirmation.hidden = true;
+            confirmation.innerHTML = `
+                <section class="logout-confirmation" role="dialog" aria-modal="true" aria-labelledby="logout-confirmation-title" aria-describedby="logout-confirmation-message">
+                    <span class="logout-confirmation-mark" aria-hidden="true">↗</span>
+                    <h2 id="logout-confirmation-title">Log out?</h2>
+                    <p id="logout-confirmation-message">Are you sure you want to log out?</p>
+                    <div class="logout-confirmation-actions">
+                        <button class="logout-confirmation-cancel" type="button">No, stay</button>
+                        <button class="logout-confirmation-accept" type="button">Yes, log out</button>
+                    </div>
+                </section>
+            `;
+            document.body.append(confirmation);
         }
-        window.location.href = logoutLink.href || "index.html";
+
+        const cancelButton = confirmation.querySelector(".logout-confirmation-cancel");
+        const acceptButton = confirmation.querySelector(".logout-confirmation-accept");
+        const returnFocus = profileMenu.contains(logoutTrigger) ? profileMenuButton : logoutTrigger;
+        const closeConfirmation = () => {
+            confirmation.hidden = true;
+            document.body.classList.remove("logout-confirmation-open");
+            returnFocus.focus();
+        };
+
+        confirmation.hidden = false;
+        document.body.classList.add("logout-confirmation-open");
+        cancelButton.focus();
+
+        cancelButton.onclick = closeConfirmation;
+        confirmation.onclick = (clickEvent) => {
+            if (clickEvent.target === confirmation) closeConfirmation();
+        };
+        confirmation.onkeydown = (keyEvent) => {
+            if (keyEvent.key === "Escape") {
+                keyEvent.preventDefault();
+                closeConfirmation();
+            } else if (keyEvent.key === "Tab") {
+                keyEvent.preventDefault();
+                (document.activeElement === cancelButton ? acceptButton : cancelButton).focus();
+            }
+        };
+        acceptButton.onclick = async () => {
+            acceptButton.disabled = true;
+            try {
+                const { logout } = await import("./services/auth.service.js");
+                await logout();
+            } catch (error) {
+                // Continue to the start page; logging in again starts a fresh session.
+            }
+            window.location.href = logoutTrigger.href || "index.html";
+        };
+
+        if (!profileMenu.hidden && profileMenu.contains(logoutTrigger)) closeMenu();
     });
 
     document.addEventListener("click", (event) => {

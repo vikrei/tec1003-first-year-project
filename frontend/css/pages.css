@@ -1422,11 +1422,6 @@ main h1 {
         height: auto;
     }
 
-    .admin-page .site-header .desktop-wordmark {
-        width: var(--desktop-admin-wordmark-width);
-        height: auto;
-    }
-
     .site-header .theme-toggle {
         width: var(--desktop-header-toggle-width);
         flex-basis: var(--desktop-header-toggle-width);
