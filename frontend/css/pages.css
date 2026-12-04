@@ -53,12 +53,12 @@ body:is(.home-page, .login-page-body) {
 }
 
 /* HEADER HELP BUTTON: padding from Figma plus a larger invisible touch area */
-.header-help-button {
+.header-support-button {
     position: relative;
     padding: var(--space-1) var(--space-2);
 }
 
-.header-help-button::after {
+.header-support-button::after {
     content: "";
     position: absolute;
     inset: -6px 0;
