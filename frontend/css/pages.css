@@ -52,6 +52,18 @@ body:is(.home-page, .login-page-body) {
     font-weight: var(--font-weight-semibold);
 }
 
+/* HEADER HELP BUTTON: padding from Figma plus a larger invisible touch area */
+.header-help-button {
+    position: relative;
+    padding: var(--space-1) var(--space-2);
+}
+
+.header-help-button::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+}
+
 /* HERO */
 
 .hero {

@@ -24,7 +24,25 @@
         </a>
 
         <nav class="header-navigation" aria-label="Main navigation">
-            <a href="#help">Help</a>
+        <!--POPOVER HELP-->
+        <button type="button" class="header-help-button" popovertarget="help-popover">Help</button>
+        <div id="help-popover" class="help-popover" popover aria-labelledby="help-popover-title">
+            <h2 id="help-popover-title">Help</h2>
+            <address>
+                Legal Address<br>
+                Road of Joy 13<br>
+                State of Neverland 18181<br>
+                ID Reg 396 259 368
+            </address>
+            <p>
+                For assistance call our Service Center at
+                <a href="tel:+xxxxxxxx">+ 12 23 45 45</a>
+                or send an email to
+                <a href="mailto:xxxx@xxx.no">highsoft@charts.no</a>.
+            </p>
+            <p>Opening hours: Mon - Fri, 8 - 15 UTC</p>
+            <button type="button" popovertarget="help-popover" popovertargetaction="hide">Close</button>
+        </div>
             <a href="login.html" class="header-login-link" aria-current="page">Log in / Register</a>
         </nav>
 
