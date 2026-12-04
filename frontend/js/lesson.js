@@ -247,6 +247,14 @@ if (taskButtons.length) {
             const currentUrl = new URL(window.location.href);
             currentUrl.searchParams.set("task", String(taskNumber));
             window.history.pushState({ task: taskNumber }, "", currentUrl);
+
+            // new task: back to the top of the page, focus on the task title so screen readers announce it
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+            if (taskTitle) {
+                taskTitle.setAttribute("tabindex", "-1");
+                taskTitle.focus({ preventScroll: true });
+            }
         }
     }
 
