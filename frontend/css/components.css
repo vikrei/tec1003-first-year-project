@@ -841,8 +841,8 @@ body.footer-modal-open {
     padding:
         var(--space-4)
         var(--mobile-page-margin)
-        96px;
-
+        calc(var(--space-9) * 2); /* space for the fixed bottom navigation */
+        
     display: flex;
     flex-direction: column;
     gap: var(--space-4);

@@ -323,7 +323,6 @@ body:is(.home-page, .login-page-body) {
 }
 
 .tutorial-card {
-    padding: var(--space-4);
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
@@ -1097,12 +1096,48 @@ main h1 {
 
 .bottom-navigation a {
     padding: var(--space-2);
+    border: 2px solid transparent; /* reserves the space of the active frame, so nothing jumps */
+    border-radius: var(--radius-default);
     color: var(--color-text-light-bg);
     font-size: var(--font-size-body);
 }
 
 .bottom-navigation a.active {
     font-weight: var(--font-weight-semibold);
+    border-color: var(--color-focus-bottom-nav);
+
+}
+
+/* BOTTOM NAVIGATION ICONS: shape from the svg files, colour from the link text */
+.bottom-navigation a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.bottom-navigation a::before {
+    content: "";
+    width: var(--space-5);
+    height: var(--space-5);
+    background-color: currentColor;
+    -webkit-mask: var(--bottom-nav-icon) center / contain no-repeat;
+    mask: var(--bottom-nav-icon) center / contain no-repeat;
+}
+
+.bottom-navigation a[href="student-dashboard.html"],
+.bottom-navigation a[href="index.html"],
+.bottom-navigation a[href="admin-dashboard.html"] {
+    --bottom-nav-icon: url("../assets/icons/nav-home.svg");
+}
+
+.bottom-navigation a[href="my-courses.html"] {
+    --bottom-nav-icon: url("../assets/icons/nav-courses.svg");
+}
+
+.bottom-navigation a[href="inbox.html"],
+.bottom-navigation a[href="admin-inbox.html"] {
+    --bottom-nav-icon: url("../assets/icons/nav-inbox.svg");
 }
 
 .admin-page .bottom-navigation {
