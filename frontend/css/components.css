@@ -400,7 +400,7 @@
 
 /* HELP POPOVER (in logged-out header) */
 
-.help-popover {
+.support-popover {
     inset: auto; /* reset browser default (centered) */
     top: calc(var(--mobile-header-height) + var(--space-2));
     right: var(--mobile-page-margin);
@@ -417,27 +417,22 @@
     box-shadow: 0 4px 16px color-mix(in srgb, var(--color-black) 16%, transparent);
 }
 
-.help-popover h2 {
+.support-popover h2 {
     margin: 0 0 var(--space-2);
     font-family: var(--font-display);
     font-size: var(--font-size-heading-3);
 }
 
-.help-popover address {
-    font-style: normal;
-}
-
-.help-popover p,
-.help-popover address {
+.support-popover p {
     margin: 0 0 var(--space-3);
 }
 
-.help-popover a {
+.support-popover a {
     color: var(--color-primary-default);
     text-decoration: underline;
 }
 
-.help-popover button {
+.support-popover button {
     min-height: var(--control-height);
     padding: var(--space-2) var(--space-4);
     border: 1px solid var(--color-primary-default);
@@ -448,13 +443,13 @@
     cursor: pointer;
 }
 
-.help-popover button:focus-visible {
+.support-popover button:focus-visible {
     outline: 2px solid var(--color-primary-focus);
     outline-offset: 3px;
 }
 
 @media (min-width: 700px) {
-    .help-popover {
+    .support-popover {
         top: calc(var(--desktop-header-height) + var(--space-2));
         right: var(--space-6);
     }
@@ -841,14 +836,16 @@ body.footer-modal-open {
 ========================== */
 
 .site-footer {
+    width: min(100%, var(--profile-menu-width));
+    margin-inline: auto;
     padding:
-        var(--space-6)
+        var(--space-4)
         var(--mobile-page-margin)
         96px;
 
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--space-4);
 }
 
 .social-links,
@@ -861,11 +858,15 @@ body.footer-modal-open {
 .social-links {
     align-items: center;
     justify-content: center;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-divider);
 }
 
 .social-links p {
     width: 100%;
     text-align: center;
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
 }
 
 .social-links a {
@@ -886,7 +887,10 @@ body.footer-modal-open {
 }
 
 .footer-navigation a {
-    font-size: var(--font-size-caption);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px; /* comfortable touch target */
+    font-size: var(--font-size-body);
 }
 
 .copyright {
