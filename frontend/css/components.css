@@ -398,6 +398,67 @@
     outline-offset: 3px;
 }
 
+/* HELP POPOVER (in logged-out header) */
+
+.help-popover {
+    inset: auto; /* reset browser default (centered) */
+    top: calc(var(--mobile-header-height) + var(--space-2));
+    right: var(--mobile-page-margin);
+    margin: 0;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--mobile-page-margin));
+    padding: var(--space-4);
+    border: 1px solid var(--color-card-stroke);
+    border-radius: var(--radius-default);
+    background: var(--color-card-background);
+    color: var(--color-text-light-bg);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--color-black) 16%, transparent);
+}
+
+.help-popover h2 {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--font-size-heading-3);
+}
+
+.help-popover address {
+    font-style: normal;
+}
+
+.help-popover p,
+.help-popover address {
+    margin: 0 0 var(--space-3);
+}
+
+.help-popover a {
+    color: var(--color-primary-default);
+    text-decoration: underline;
+}
+
+.help-popover button {
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-primary-default);
+    border-radius: var(--radius-default);
+    background: var(--color-background-main);
+    color: var(--color-primary-default);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+
+.help-popover button:focus-visible {
+    outline: 2px solid var(--color-primary-focus);
+    outline-offset: 3px;
+}
+
+@media (min-width: 700px) {
+    .help-popover {
+        top: calc(var(--desktop-header-height) + var(--space-2));
+        right: var(--space-6);
+    }
+}
 
 /* =========================
    BACK LINK
