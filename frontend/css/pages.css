@@ -3769,18 +3769,9 @@ main h1 {
     text-align: center;
 }
 
-.quiz-tasks-link {
-    width: max-content;
-    min-width: calc(var(--space-9) + var(--space-2));
-    min-height: var(--space-5);
+.quiz-tasks-title {
     margin: 0 auto var(--space-6);
-    padding-inline: var(--space-3);
-    display: grid;
-    place-items: center;
-    border: calc(var(--space-1) / 2) solid var(--color-primary-focus);
-    border-radius: var(--radius-default);
-    background-color: var(--color-secondary-default);
-    font-size: var(--font-size-caption);
+    text-align: center;
 }
 
 .course-quiz {
