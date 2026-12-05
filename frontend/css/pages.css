@@ -1220,6 +1220,13 @@ main h1 {
         padding-inline: var(--space-6);
     }
 
+    /* bordered box keeps the page margin outside of its frame */
+    .home-page .about-mission {
+        width: auto;
+        margin-inline: var(--space-6);
+        padding-inline: var(--space-4);
+    }
+
     .home-page .hero {
         padding-top: var(--space-6);
         align-items: center;
@@ -1566,7 +1573,7 @@ main h1 {
     }
 
     .student-dashboard-body .dashboard-page {
-        width: min(100%, calc(var(--desktop-content-max-width) + var(--space-9) + var(--space-9) + var(--space-9)));
+        width: min(calc(100% - 2 * var(--page-gutter)), calc(var(--desktop-content-max-width) + var(--space-9) + var(--space-9) + var(--space-9)));        
         padding: var(--space-6) 0 calc(var(--space-9) + var(--space-9));
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -2805,7 +2812,7 @@ main h1 {
 
 @media (min-width: 700px) {
     .course-introduction-page {
-        width: min(100%, var(--desktop-content-max-width));
+        width: min(calc(100% - 2 * var(--page-gutter)), var(--desktop-content-max-width));
         padding: var(--space-4) 0 var(--space-8);
         gap: var(--space-4);
     }
@@ -2872,7 +2879,7 @@ main h1 {
 /* TASK 1 LEARNING FLOW — DESKTOP */
 @media (min-width: 700px) {
     .lesson-page {
-        width: min(100%, var(--desktop-content-max-width));
+        width: min(calc(100% - 2 * var(--space-2)), var(--desktop-content-max-width)); /* 8px margin + 24px padding = 32px */
         min-height: calc(100vh - var(--desktop-header-height));
         padding: var(--space-4) var(--space-5) var(--space-9);
         display: flex;
@@ -3014,7 +3021,7 @@ main h1 {
 
 @media (min-width: 700px) {
     .profile-page {
-        width: min(100%, calc(var(--desktop-header-width) - var(--space-9) - var(--space-9)));
+        width: min(calc(100% - 2 * var(--page-gutter)), calc(var(--desktop-header-width) - var(--space-9) - var(--space-9)));
         padding: var(--space-4) 0 calc(var(--space-9) + var(--space-8));
         gap: var(--space-6);
     }
@@ -3087,7 +3094,7 @@ main h1 {
 /* MY COURSES — DESKTOP */
 @media (min-width: 700px) {
     .my-courses-page {
-        width: min(100%, calc(var(--desktop-header-width) - var(--space-9) - var(--space-9)));
+        width: min(calc(100% - 2 * var(--page-gutter)), calc(var(--desktop-header-width) - var(--space-9) - var(--space-9)));
         padding: var(--space-4) 0 calc(var(--space-9) + var(--space-5));
         display: flex;
         flex-direction: column;
@@ -3330,7 +3337,7 @@ main h1 {
 /* STUDENT INBOX — DESKTOP */
 @media (min-width: 700px) {
     .inbox-page {
-        width: min(100%, calc(var(--desktop-header-width) - var(--space-9) - var(--space-9)));
+        width: min(calc(100% - 2 * var(--page-gutter)), calc(var(--desktop-header-width) - var(--space-9) - var(--space-9)));
         margin-inline: auto;
         padding: var(--space-4) 0 0;
     }
@@ -3341,6 +3348,7 @@ main h1 {
 
     .inbox-page > .page-intro {
         width: min(100%, var(--inbox-content-width));
+        margin-inline: auto;
         margin-bottom: var(--space-8);
         text-align: center;
     }
@@ -3354,6 +3362,7 @@ main h1 {
     .inbox-page > .all-emails,
     .inbox-page > .other-mailboxes {
         width: min(100%, var(--inbox-content-width));
+        margin-inline: auto;
         display: flex;
         flex-direction: column;
         align-items: stretch;
@@ -3496,10 +3505,54 @@ main h1 {
     }
 }
 
+/* tablet: full width with the page gutter instead of the phone column */
+@media (min-width: 700px) and (max-width: 999px) {
+    .courses-page {
+        width: calc(100% - 2 * var(--page-gutter));
+        padding-inline: 0;
+    }
+
+    .courses-page .course-filters {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: center;
+        gap: var(--space-3);
+    }
+
+    .courses-page .course-filters > .filter-label {
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .courses-page .level-filters {
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .courses-page .level-filters button {
+        padding-inline: var(--space-4);
+        white-space: nowrap;
+        font-size: var(--font-size-body);
+    }
+
+    .courses-page .course-filters select {
+        width: min(100%, calc(var(--space-9) * 4));
+    }
+
+    .courses-page .course-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        align-items: stretch;
+        gap: var(--space-4);
+    }
+}
+
 /* COURSE CATALOGUE — DESKTOP */
 @media (min-width: 1000px) {
     .courses-page {
-        width: min(100%, calc(var(--desktop-header-width) - var(--space-9) - var(--space-9)));
+        width: min(calc(100% - 2 * var(--page-gutter)), calc(var(--desktop-header-width) - var(--space-9) - var(--space-9)));
         min-height: calc(100vh - var(--desktop-header-height));
         padding: var(--space-4) 0 calc(var(--space-9) + var(--space-9));
         gap: 0;
