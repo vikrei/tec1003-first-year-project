@@ -140,6 +140,7 @@
     ========================== */
 
     --mobile-page-margin: 24px;
+    --page-gutter: var(--space-6); /* minimum side margin from 700px up */
     --mobile-grid-gap: 16px;
     --mobile-columns: 4;
     --control-height: 44px;
