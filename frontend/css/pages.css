@@ -64,6 +64,12 @@ body:is(.home-page, .login-page-body) {
     inset: -6px 0;
 }
 
+/* HEADER FOCUS: ring in the text colour, so it contrasts with the header background in both modes */
+:is(.home-page, .login-page-body) .site-header :is(.logo, .theme-toggle, .header-support-button, .header-login-link):focus-visible {
+    outline: 2px solid var(--color-text-light-bg);
+    outline-offset: 2px;
+}
+
 /* HERO */
 
 .hero {
@@ -115,6 +121,10 @@ body:is(.home-page, .login-page-body) {
     color: var(--color-text-light-bg);
 }
 
+.hero-actions .button:focus-visible {
+    outline: 2px solid var(--color-text-light-bg);
+    outline-offset: 2px;
+}
 
 /* LEARNING SECTION */
 
@@ -172,7 +182,8 @@ body:is(.home-page, .login-page-body) {
 }
 
 .login-section > h1 {
-    margin-bottom: var(--space-5);
+    margin-bottom: clamp(var(--space-5), calc(var(--space-5) + (100vw - 700px) * 0.3733), calc(var(--space-9) * 2 + var(--space-2)));
+    text-wrap: balance;
 }
 
 /* LOGIN TABS */
@@ -1314,14 +1325,34 @@ main h1 {
     .home-page .platform-offering-grid {
         padding: var(--space-2) 0;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--space-4);
         border: 1px solid var(--color-primary-focus);
         border-radius: var(--radius-default);
+        background: var(--color-card-background);
+    }
+
+    @media (min-width: 800px) {
+        .home-page .platform-offering-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
     }
 
     .home-page .platform-offering-grid p {
         padding: var(--space-2);
+    }
+
+    .home-page .offering-lead {
+        font-weight: var(--font-weight-medium);
+        letter-spacing: 0.02em;
+        display: block;
+        margin-bottom: var(--space-3);
+    }
+
+    @media (min-width: 800px) {
+        .home-page .offering-lead {
+            font-weight: var(--font-weight-bold);
+        }
     }
 
     .home-page .home-navigation { display: none; }
@@ -1341,6 +1372,50 @@ main h1 {
 
     .home-page .footer-navigation {
         justify-content: space-between;
+    }
+}
+
+/* LOGIN PAGE DECORATION: from 700px, as wide as the free space beside the form */
+@media (min-width: 700px) {
+    .login-page-body .login-page {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .login-page-body .login-page::before,
+    .login-page-body .login-page::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: calc(var(--space-6) * 3 + var(--space-7));
+        width: min(var(--page-decoration-width), calc((100vw - var(--login-form-max-width)) / 2 - var(--space-6) - var(--space-4)));
+        aspect-ratio: 411 / 895;
+        background: url("../assets/images/page-decoration.png") center / contain no-repeat;
+        pointer-events: none;
+    }
+
+    .login-page-body .login-page::before { left: var(--space-6); }
+
+    .login-page-body .login-page::after {
+        right: var(--space-6);
+        transform: scaleX(-1);
+    }
+}
+
+/* LOGIN PAGE HEADING: from 700px as on desktop (one line), top spacing grows with the width */
+@media (min-width: 700px) {
+    .login-page-body .login-section {
+        padding-top: clamp(var(--space-6), calc(var(--space-6) + (100vw - 700px) * 0.16), calc(var(--space-9) + var(--space-4)));
+    }
+
+    .login-page-body .login-section > h1 {
+        width: min(calc(100vw - var(--space-6) - var(--space-6)), var(--desktop-content-max-width));
+        margin-left: 50%;
+        transform: translateX(-50%);
+        font-size: var(--font-size-display);
+        line-height: var(--line-height-display);
+        text-align: center;
+        white-space: nowrap;
     }
 }
 
@@ -1366,24 +1441,6 @@ main h1 {
         margin-inline: auto;
         padding: calc(var(--space-9) + var(--space-4)) var(--space-6) 0;
         overflow: visible;
-    }
-
-    .login-page-body .login-page::before,
-    .login-page-body .login-page::after {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        top: calc(var(--space-9) + var(--space-9) + var(--space-9) + var(--space-6));
-        width: var(--page-decoration-width);
-        aspect-ratio: 411 / 895;
-        background: url("../assets/images/page-decoration.png") center / contain no-repeat;
-        pointer-events: none;
-    }
-
-    .login-page-body .login-page::before { left: var(--space-6); }
-    .login-page-body .login-page::after {
-        right: var(--space-6);
-        transform: scaleX(-1);
     }
 
     .login-page-body .login-section {

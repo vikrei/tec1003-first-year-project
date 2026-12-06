@@ -1,0 +1,18 @@
+<svg width="596" height="795" viewBox="-171.047 0 596.074 795.027" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.5" filter="url(#filter0_f_1531_7023)">
+<path d="M-80.1795 474.989C-134.765 329.309 -35.4308 276.504 20.2581 201.493C76.6152 125.583 145.278 17.6214 240.921 111.561C341.463 210.313 353.135 397.194 349.459 537.549C346.498 650.6 302.259 724.762 224.992 719.792C128.954 713.616 -22.0436 630.143 -80.1795 474.989Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_radial_1531_7023)" fill-opacity="0.15"/>
+</g>
+<defs>
+<filter id="filter0_f_1531_7023" x="-171.047" y="0" width="596.074" height="795.027" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="37.5" result="effect1_foregroundBlur_1531_7023"/>
+</filter>
+<radialGradient id="paint0_radial_1531_7023" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(162.163 448.482) rotate(-22.1735) scale(224.186 311)">
+<stop offset="0.192308" stop-color="#DE511F"/>
+<stop offset="0.567308" stop-color="#E39A91"/>
+<stop offset="0.754808" stop-color="#D5B2BF"/>
+<stop offset="0.899038" stop-color="#C7CAED"/>
+</radialGradient>
+</defs>
+</svg>

@@ -134,3 +134,47 @@ main {
     width: 100%;
     padding-inline: var(--mobile-page-margin);
 }
+
+/* DECORATIVE BLOBS: soft background glow, same place on every page */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 25%;
+    z-index: -1;
+    width: min(60vw, 400px);
+    aspect-ratio: 596 / 795;
+    background: url("../assets/icons/blob-primary-1.svg") no-repeat center / contain;
+    transform: translate(-50%, -10%);
+    pointer-events: none;
+}
+
+/* light mode: the glow is paler on a light background, so the image is layered twice */
+:root:not([data-theme="dark"]) body::before,
+:root:not([data-theme="dark"]) body::after {
+    background-image:
+        url("../assets/icons/blob-primary-1.svg"),
+        url("../assets/icons/blob-primary-1.svg");
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    left: 75%;
+    bottom: 0;
+    z-index: -1;
+    width: min(60vw, 400px);
+    aspect-ratio: 596 / 795;
+    background: url("../assets/icons/blob-primary-1.svg") no-repeat center / contain;
+    transform: translate(-50%, 10%) rotate(180deg);
+    pointer-events: none;
+}
+
+/* from the desktop layout on, the page has enough elements of its own */
+@media (min-width: 700px) {
+    body::before,
+    body::after {
+        display: none;
+    }
+}
