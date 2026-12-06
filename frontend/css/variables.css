@@ -23,6 +23,7 @@
 
     --color-text-primary-disabled: #4e5066;
     --color-text-secondary-disabled: #525572;
+    --color-text-tab-inactive: var(--color-text-secondary-disabled);
 
     --color-ghost-default: #f3f4f6;
     --color-ghost-hover: #e7e7e7;
@@ -40,6 +41,7 @@
     --color-sub-caption: #757575;
     --color-divider: #c4c4c4;
     --color-card-stroke: #e7e7e7;
+    --color-focus-ring: #2f3eda; /* focus ring only: 7.4:1 on white, the primary-focus token is also used for fills and borders */
 
     --color-icon-stroke: #75738c;
     --color-icon-active: #1a1a1a;
@@ -184,6 +186,7 @@
     --color-secondary-focus: #2f3eda;
     --color-secondary-active: #4a55c9;
     --color-secondary-disabled: #a4aae4;
+    --color-text-tab-inactive: var(--color-text-light-bg);
 
     --color-text-primary-disabled: #4e5066;
     --color-text-secondary-disabled: #525572;
@@ -200,6 +203,7 @@
     --color-danger: #6c1f1f;
     --color-attention: #c47e09;
     --color-success: #0a6f4d;
+    --color-focus-ring: #8791ff; /* 6.5:1 on the dark page background */
 
     --color-sub-caption: #a9a9a9;
     --color-divider: #75738c;

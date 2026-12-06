@@ -72,7 +72,7 @@
 }
 
 .theme-toggle:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
 }
 
@@ -223,7 +223,7 @@
 
 /* profile dd menu: keyboard focus gets outline inside the item */
 .account-profile-menu-links a:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: -2px;
 }
 
@@ -394,7 +394,7 @@
 }
 
 .logout-confirmation-actions button:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 3px;
 }
 
@@ -444,7 +444,7 @@
 }
 
 .support-popover button:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 3px;
 }
 
@@ -816,7 +816,7 @@ body.footer-modal-open {
 }
 
 .footer-modal :focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
 }
 
