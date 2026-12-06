@@ -122,7 +122,7 @@ body:is(.home-page, .login-page-body) {
 }
 
 .hero-actions .button:focus-visible {
-    outline: 2px solid var(--color-text-light-bg);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
 }
 
@@ -206,7 +206,7 @@ body:is(.home-page, .login-page-body) {
     border-radius: var(--radius-default);
 
     background-color: var(--color-secondary-default);
-    color: var(--color-text-secondary-disabled);
+    color: var(--color-text-tab-inactive);
 }
 
 .login-tab.active {
@@ -222,6 +222,11 @@ body:is(.home-page, .login-page-body) {
     background-color: var(--color-primary-hover);
 }
 
+.login-tab:focus-visible,
+.login-button:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
 
 /* LOGIN BUTTON */
 
@@ -268,7 +273,7 @@ body:is(.home-page, .login-page-body) {
 }
 
 .social-login-button:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
 }
 
@@ -369,7 +374,7 @@ body:is(.home-page, .login-page-body) {
 }
 
 .tutorial-dismiss:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
 }
 
@@ -426,7 +431,7 @@ body:is(.home-page, .login-page-body) {
 }
 
 .tutorial-show:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: var(--space-1);
 }
 
@@ -666,7 +671,7 @@ body:is(.home-page, .login-page-body) {
 .level-filters button[aria-pressed="true"] { background: var(--color-primary-active); }
 .level-filters button:focus-visible,
 .course-filters select:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
 }
 .course-filters select {
@@ -2491,7 +2496,7 @@ main h1 {
 }
 
 .profile-field input:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: var(--space-1);
 }
 
@@ -2563,7 +2568,7 @@ main h1 {
 
 .profile-option input:focus-visible,
 .skill-level input:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: var(--space-1);
 }
 
@@ -2667,7 +2672,7 @@ main h1 {
 }
 
 .admin-settings-panel > summary:focus-visible {
-    outline: 2px solid var(--color-primary-focus);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: -2px;
 }
 
