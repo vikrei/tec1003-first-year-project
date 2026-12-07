@@ -541,6 +541,20 @@ body:is(.home-page, .login-page-body) {
     color: var(--color-sub-caption);
 }
 
+a.dashboard-card:focus-visible {
+    outline-offset: calc(var(--space-1) * -1);
+}
+
+@media (min-width: 700px) {
+    a.dashboard-card:focus-visible {
+        outline: none;
+    }
+
+    a.dashboard-card:focus-visible .dashboard-card-action {
+        outline: 2px solid var(--color-focus-ring);
+        outline-offset: 2px;
+    }
+}
 
 /* Recent Activity */
 
