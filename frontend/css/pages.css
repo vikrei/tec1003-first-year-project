@@ -65,7 +65,8 @@ body:is(.home-page, .login-page-body) {
 }
 
 /* HEADER FOCUS: ring in the text colour, so it contrasts with the header background in both modes */
-:is(.home-page, .login-page-body) .site-header :is(.logo, .theme-toggle, .header-support-button, .header-login-link):focus-visible {
+.site-header :is(.logo, .theme-toggle, .header-support-button, .header-login-link, .profile-menu-button,
+.header-navigation a, .student-header-navigation a):focus-visible  {
     outline: 2px solid var(--color-text-light-bg);
     outline-offset: 2px;
 }
@@ -371,6 +372,8 @@ body:is(.home-page, .login-page-body) {
 
 .tutorial-dismiss:hover {
     background: var(--color-secondary-hover);
+    color: var(--color-text-light-bg);
+
 }
 
 .tutorial-dismiss:focus-visible {
@@ -538,6 +541,20 @@ body:is(.home-page, .login-page-body) {
     color: var(--color-sub-caption);
 }
 
+a.dashboard-card:focus-visible {
+    outline-offset: calc(var(--space-1) * -1);
+}
+
+@media (min-width: 700px) {
+    a.dashboard-card:focus-visible {
+        outline: none;
+    }
+
+    a.dashboard-card:focus-visible .dashboard-card-action {
+        outline: 2px solid var(--color-focus-ring);
+        outline-offset: 2px;
+    }
+}
 
 /* Recent Activity */
 
@@ -1047,16 +1064,6 @@ body:is(.home-page, .login-page-body) {
 
 .certificate-card { border: 1px solid var(--color-card-stroke); }
 .certificate-description { margin-bottom: var(--space-2); }
-
-.my-courses-page ~ .ask-ai-button {
-    right: max(18px, calc((100vw - 520px) / 2 + 18px));
-    bottom: 90px;
-    min-width: 48px;
-    height: 42px;
-    padding: 0 10px;
-    border-radius: 22px;
-    font-size: 11px;
-}
 
 /* SHARED HEADER */
 
@@ -3392,7 +3399,10 @@ main h1 {
     }
 
     .my-courses-page ~ .ask-ai-button {
-        display: none;
+        right: max(
+            var(--space-9),
+            calc((100vw - var(--desktop-header-width)) / 2 + var(--space-9))
+        );
     }
 }
 

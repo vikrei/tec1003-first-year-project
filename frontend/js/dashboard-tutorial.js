@@ -15,6 +15,7 @@
     dismissButton.addEventListener("click", () => {
         tutorial.hidden = true;
         showButton.hidden = false;
+        showButton.focus();
         try {
             localStorage.setItem(storageKey, "true");
         } catch (error) {
@@ -25,6 +26,7 @@
     showButton.addEventListener("click", () => {
         tutorial.hidden = false;
         showButton.hidden = true;
+        dismissButton.focus();
         try {
             localStorage.removeItem(storageKey);
         } catch (error) {

@@ -48,12 +48,12 @@
     <main class="dashboard-page">
 
         <div class="dashboard-side-panel">
-            <button type="button" class="tutorial-show" hidden>Need a tutorial? Show quick guide</button>
+            <button type="button" class="tutorial-show" hidden>Show platform quick guide</button>
 
             <section class="tutorial-card">
                 <div class="tutorial-card-header">
                     <h2>New User?</h2>
-                    <button type="button" class="tutorial-dismiss" aria-label="Hide tutorial">&times;</button>
+                    <button type="button" class="tutorial-dismiss" aria-label="Hide platform quick guide">&times;</button>
                 </div>
 
                 <div class="tutorial-card-content">
@@ -78,7 +78,7 @@
 
         <section class="dashboard-grid" aria-label="Dashboard overview">
 
-            <a href="my-courses.html" class="dashboard-card">
+            <a href="my-courses.html" class="dashboard-card" aria-label="See My Courses">
                 <img class="dashboard-card-image" src="../assets/images/my-courses-card-image.png" alt="Books stacked on a desk">
                 <div class="dashboard-card-content">
                     <div class="dashboard-card-summary"><h2>My Courses</h2><p data-dashboard-course-count>Loading…</p></div>
@@ -87,14 +87,14 @@
                 </div>
             </a>
 
-            <article class="dashboard-card" data-dashboard-progress-card>
+            <a href="my-courses.html" class="dashboard-card" data-dashboard-progress-card aria-label="See My Progress">
                 <img class="dashboard-card-image" src="../assets/images/progress-card-image.png" alt="Data charts trending upward">
                 <div class="dashboard-card-content">
                     <div class="dashboard-card-summary"><h2>Progress</h2><p data-dashboard-progress-value>Loading…</p></div>
                     <p class="dashboard-card-details">Build Pie Charts with React</p>
-                    <a class="dashboard-card-action" href="my-courses.html">See My Progress</a>
+                    <span class="dashboard-card-action">See My Progress</span>
                 </div>
-            </article>
+            </a>
 
             <article class="dashboard-card">
                 <img class="dashboard-card-image" src="../assets/images/study-group-card-image.png" alt="Students working together">
@@ -105,14 +105,14 @@
                 </div>
             </article>
 
-            <article class="dashboard-card">
+            <a href="my-courses.html" class="dashboard-card" aria-label="See My Certificates">
                 <img class="dashboard-card-image" src="../assets/images/certificates-card-image.png" alt="A graduate holding a certificate">
                 <div class="dashboard-card-content">
                     <div class="dashboard-card-summary"><h2>Certificates</h2><p data-dashboard-certificate-count>Loading…</p></div>
                     <p class="dashboard-card-details" data-dashboard-certificate-details>Complete Build Pie Charts with React to earn a certificate.</p>
-                    <a class="dashboard-card-action" href="my-courses.html">See My Certificates</a>
+                    <span class="dashboard-card-action">See My Certificates</span>
                 </div>
-            </article>
+            </a>
 
         </section>
 

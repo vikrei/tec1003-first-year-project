@@ -504,12 +504,14 @@
     z-index: 50;
 
     min-width: 76px;
-    height: var(--space-8);
-    padding: 0 var(--space-4);
+    min-height: var(--space-8);
+    padding: var(--space-2) var(--space-4);
 
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: var(--space-1);
 
     border-radius: 24px;
 
@@ -519,6 +521,25 @@
 
     font-size: var(--font-size-body);
     font-weight: var(--font-weight-regular);
+}
+
+.ask-ai-button::before {
+    content: "";
+    width: var(--space-5);
+    height: var(--space-5);
+    flex: 0 0 var(--space-5);
+    background: url("../assets/icons/icon-ai.svg") center / contain no-repeat;
+}
+
+[data-theme="dark"] .ask-ai-button::before {
+    background-image: url("../assets/icons/icon-ai-dark.svg");
+}
+
+@media (min-width: 700px) {
+    .ask-ai-button {
+        flex-direction: row;
+        gap: var(--space-2);
+    }
 }
 
 .ai-modal-backdrop {
@@ -546,9 +567,9 @@ body.ai-modal-open {
     max-height: 100%;
     overflow-y: auto;
     padding: var(--space-4);
-    border: 2px solid var(--color-ai-purple);
+    border: 2px solid var(--color-card-stroke);
     border-radius: var(--radius-default);
-    background-color: var(--color-ai-background);
+    background-color: var(--color-card-background);
     box-shadow: 0 4px 16px color-mix(in srgb, var(--color-black) 12%, transparent);
 }
 
@@ -565,7 +586,7 @@ body.ai-modal-open {
     height: var(--space-8);
     display: grid;
     place-items: center;
-    border: 1px solid var(--color-ai-purple);
+    border: 1px solid var(--color-card-stroke);
     border-radius: 50%;
 }
 
@@ -651,6 +672,9 @@ body.ai-modal-open {
     gap: var(--space-2);
     max-height: min(40vh, 280px);
     overflow-y: auto;
+    padding: var(--space-3);
+    border-radius: var(--radius-default);
+    background-color: color-mix(in srgb, var(--color-card-background) 50%, var(--color-divider));
 }
 
 .ai-messages:empty {
@@ -680,13 +704,14 @@ body.ai-modal-open {
     align-self: flex-end;
     max-width: 85%;
     background-color: color-mix(in srgb, var(--color-ai-purple) 15%, var(--color-ai-background));
-    border-color: var(--color-ai-purple);
+    border-color: var(--color-divider);
 }
 
 /* assistant messages: neutral card, aligned to the left */
 .ai-message-assistant {
     align-self: flex-start;
     max-width: 95%;
+    border-color: var(--color-ai-purple);
     background-color: var(--color-card-background);
 }
 
@@ -710,7 +735,7 @@ body.ai-modal-open {
 .ai-suggestion {
     min-height: var(--control-height);
     padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--color-ai-purple);
+    border: 1px solid var(--color-card-stroke);
     border-radius: var(--radius-default);
     background-color: var(--color-background-main);
     color: var(--color-text-light-bg);
@@ -725,7 +750,7 @@ body.ai-modal-open {
 
 /* visible keyboard focus for everything inside the AI assistant window */
 .ai-modal :focus-visible {
-    outline: 2px solid var(--color-ai-purple);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
 }
 
