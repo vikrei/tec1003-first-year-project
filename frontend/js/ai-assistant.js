@@ -16,7 +16,7 @@ if (askAiButton) {
                     </div>
                     <button type="button" class="ai-close-button" aria-label="Close Ask AI">×</button>
                 </header>
-                <div class="ai-messages" role="log" aria-live="polite" aria-label="Conversation"></div>
+                <div class="ai-messages" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
                 <form class="ai-modal-form">
                     <label class="visually-hidden" for="ai-question">Your question</label>
                     <textarea id="ai-question" name="question" rows="3" placeholder="Where do I find my Profile Settings?" required></textarea>
