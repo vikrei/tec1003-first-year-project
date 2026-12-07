@@ -3406,6 +3406,164 @@ main h1 {
     }
 }
 
+/* STUDENT INBOX — MOBILE BASE */
+.inbox-page {
+    width: min(100%, var(--mobile-content-max-width));
+    margin-inline: auto;
+    padding: var(--space-4) var(--space-5) 0;
+}
+
+.inbox-page > .new-emails,
+.inbox-page > .all-emails,
+.inbox-page > .other-mailboxes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.inbox-page > .page-intro {
+    margin-bottom: var(--space-5);
+}
+
+.inbox-page .section-header {
+    min-height: var(--space-7);
+    padding-bottom: var(--space-1);
+    margin-bottom: var(--space-4);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--color-divider);
+}
+
+.inbox-page .section-header h2 {
+    font-size: var(--font-size-heading-2);
+    line-height: var(--line-height-heading-2);
+}
+
+.inbox-page .section-header span {
+    flex: 0 0 auto;
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+}
+
+.inbox-page .email-item {
+    min-height: calc(var(--space-9) + var(--space-2));
+    padding: var(--space-2) var(--space-3);
+    display: grid;
+    grid-template-columns: var(--space-7) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-default);
+    background: var(--color-card-background);
+}
+
+.inbox-page .email-icon {
+    width: var(--space-7);
+    height: var(--space-7);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-icon-background);
+    color: var(--color-icon-stroke);
+}
+
+.inbox-page .email-icon svg {
+    width: var(--space-5);
+    height: var(--space-5);
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.inbox-page .email-item-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.inbox-page .email-item h3 {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    font-weight: var(--font-weight-regular);
+}
+
+.inbox-page .email-item p,
+.inbox-page .email-item time {
+    color: var(--color-sub-caption);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+}
+
+@media (max-width: 299px) {
+    .inbox-page .email-item {
+        grid-template-columns: var(--space-7) minmax(0, 1fr);
+    }
+
+    .inbox-page .email-item time {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 259px) {
+    .inbox-page .email-item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inbox-page .email-item time {
+        grid-column: 1;
+    }
+}
+
+.inbox-page .write-email-button {
+    align-self: stretch;
+    min-height: var(--space-8);
+    margin: var(--space-4) 0 var(--space-7);
+    font-weight: var(--font-weight-regular);
+}
+
+.inbox-page .write-email-button::before {
+    content: "";
+    width: calc(var(--space-4) + var(--space-1));
+    height: calc(var(--space-4) + var(--space-1));
+    margin-right: var(--space-2);
+    background-color: currentColor;
+    -webkit-mask: url("../assets/icons/plus.svg") no-repeat center / contain;
+    mask: url("../assets/icons/plus.svg") no-repeat center / contain;
+}
+
+.inbox-page > .other-mailboxes {
+    margin-top: var(--space-7);
+}
+
+.inbox-page .other-mailboxes .section-header {
+    margin-bottom: 0;
+}
+
+.inbox-page .other-mailboxes .section-header h2,
+.inbox-page .mailbox-link > span:first-child {
+    font-size: var(--font-size-heading-3);
+    line-height: var(--line-height-heading-3);
+    font-weight: var(--font-weight-semibold);
+}
+
+.inbox-page .mailbox-link {
+    min-height: var(--space-7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--color-divider);
+}
+
+.inbox-page .mailbox-link > span:last-child {
+    color: var(--color-sub-caption);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
+}
+
 /* STUDENT INBOX — DESKTOP */
 @media (min-width: 700px) {
     .inbox-page {
