@@ -1891,8 +1891,6 @@ main h1 {
 
 .lesson-page > .back-link {
     margin-bottom: var(--space-5);
-    font-size: var(--font-size-caption);
-    font-weight: var(--font-weight-regular);
 }
 
 .lesson-header {
@@ -2779,8 +2777,6 @@ main h1 {
 .course-introduction-page > .back-link {
     width: 100%;
     margin: 0 0 var(--space-5);
-    font-size: var(--font-size-caption);
-    font-weight: var(--font-weight-regular);
 }
 
 .course-introduction-page > h1 {
