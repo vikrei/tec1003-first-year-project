@@ -37,6 +37,8 @@
     --color-danger: #ef4444;
     --color-attention: #f59e0b;
     --color-success: #10b981;
+    --color-danger-text: #b33333; /* danger scale: Dark */
+    --color-success-text: #0a6f4d; /* success scale: Dark :hover */
 
     --color-sub-caption: #707070; /* contrast ratio */
     --color-divider: #c4c4c4;
@@ -203,6 +205,8 @@
     --color-danger: #6c1f1f;
     --color-attention: #c47e09;
     --color-success: #0a6f4d;
+    --color-danger-text: #ef4444; /* danger scale: Normal */
+    --color-success-text: #10b981; /* success scale: Normal */
     --color-focus-ring: #8791ff; /* 6.5:1 on the dark page background */
 
     --color-sub-caption: #a9a9a9;

@@ -53,7 +53,7 @@
 
         <section class="profile-header">
             <img src="../assets/images/profile-image-student.png" alt="Alex Liland" class="profile-image">
-            <label class="change-image-button" for="profile-image-upload">Change Image <span aria-hidden="true">⇧</span></label>
+            <label class="change-image-button" for="profile-image-upload">Change Image</label>
             <input class="profile-image-upload" id="profile-image-upload" type="file" accept="image/*">
             <h1>Alex Liland</h1>
         </section>
@@ -61,10 +61,10 @@
         <section class="profile-settings" aria-label="Student profile settings">
             <article class="profile-setting account-settings">
                 <h2>My Account</h2>
-                <label class="profile-field"><span>Name</span><input type="text" value="Alex Liland" aria-label="Name"><span class="profile-field-edit" aria-hidden="true">✎</span></label>
-                <label class="profile-field"><span>E-Mail</span><input type="email" value="liland@gmail.com" aria-label="E-Mail"><span class="profile-field-edit" aria-hidden="true">✎</span></label>
-                <label class="profile-field"><span>Mobile</span><input type="tel" value="+47 11 22 33 44" aria-label="Mobile"><span class="profile-field-edit" aria-hidden="true">✎</span></label>
-                <label class="profile-field"><span>Address</span><input type="text" value="Unicornroad 11, 2006 Fantasia" aria-label="Address"><span class="profile-field-edit" aria-hidden="true">✎</span></label>
+                <label class="profile-field"><span>Name</span><input type="text" value="Alex Liland" name="name" autocomplete="name" aria-label="Name"><span class="profile-field-edit" aria-hidden="true">✎</span></label>
+                <label class="profile-field"><span>E-Mail</span><input type="email" name="email" autocomplete="email" value="liland@gmail.com" aria-label="E-Mail"><span class="profile-field-edit" aria-hidden="true">✎</span></label>
+                <label class="profile-field"><span>Mobile</span><input type="tel" name="mobile" autocomplete="tel" value="+47 11 22 33 44" aria-label="Mobile"><span class="profile-field-edit" aria-hidden="true">✎</span></label>
+                <label class="profile-field"><span>Address</span><input type="text" name="address" autocomplete="street-address" value="Unicornroad 11, 2006 Fantasia" aria-label="Address"><span class="profile-field-edit" aria-hidden="true">✎</span></label>
             </article>
 
             <article class="profile-setting contracts-settings">
@@ -81,8 +81,8 @@
                 </div>
             </article>
 
-            <article class="profile-setting preferences-settings">
-                <h2>App Preferences</h2>
+            <details class="profile-setting preferences-settings">
+                <summary><h2>App Preferences</h2></summary>
                 <h3>Notifications</h3>
                 <label class="profile-option"><span>Real-Time Alerts</span><input type="checkbox" name="real-time-alerts"></label>
                 <label class="profile-option"><span>Push Notification SMS</span><input type="checkbox" name="push-sms"></label>
@@ -96,10 +96,10 @@
                 <label class="profile-option"><span>Progress Data</span><input type="checkbox" name="progress-data"></label>
                 <label class="profile-option"><span>Course Score</span><input type="checkbox" name="course-score"></label>
                 <label class="profile-option"><span>Conversation Data from AI Assistant</span><input type="checkbox" name="ai-conversation-data"></label>
-            </article>
+            </details>
 
-            <article class="profile-setting skills-settings">
-                <h2>Skills &amp; Interests</h2>
+            <details class="profile-setting skills-settings">
+                <summary><h2>Skills &amp; Interests</h2></summary>
                 <p>You will get course suggestions based on your choices. You can change them any time and check-off for suggestions in App Preferences.</p>
                 <h3>Interest</h3>
                 <label class="profile-option"><span>Frontend (Html, CSS)</span><input type="checkbox" name="interest-frontend"></label>
@@ -123,7 +123,7 @@
                     <label><span>Intermediate</span><input type="radio" name="database-level" value="intermediate"></label>
                     <label><span>Advanced</span><input type="radio" name="database-level" value="advanced"></label>
                 </fieldset>
-            </article>
+            </details>
         </section>
 
         <button type="button" class="save-profile-button">Save Changes</button>
@@ -181,6 +181,7 @@
     <script src="../js/profile-menu.js" defer></script>
     <script src="../js/theme-toggle.js" defer></script>
     <script src="../js/footer-modals.js" defer></script>
+    <script src="../js/profile-sections.js" defer></script>
 </body>
 
 </html>

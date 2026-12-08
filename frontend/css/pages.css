@@ -2421,6 +2421,22 @@ main h1 {
     font-size: var(--font-size-caption);
     cursor: pointer;
 }
+/* replaced upload icon */
+.change-image-button::after {
+    content: "";
+    flex: 0 0 auto;
+    width: var(--space-5);
+    height: var(--space-5);
+    background-color: currentColor;
+    -webkit-mask: url("../assets/icons/upload-img.svg") no-repeat center / contain;
+    mask: url("../assets/icons/upload-img.svg") no-repeat center / contain;
+}
+
+.profile-header:has(.profile-image-upload:focus-visible) .change-image-button {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: var(--space-1);
+    border-radius: var(--radius-default);
+}
 
 .profile-image-upload {
     position: absolute;
@@ -2457,6 +2473,59 @@ main h1 {
     margin-bottom: var(--space-1);
     font-size: var(--font-size-heading-3);
     line-height: var(--line-height-heading-3);
+}
+
+.profile-page .profile-setting > summary > h2 {
+    margin: 0;
+    font-size: var(--font-size-heading-3);
+    line-height: var(--line-height-heading-3);
+}
+
+.profile-setting > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    cursor: pointer;
+    list-style: none;
+}
+
+.profile-setting > summary::-webkit-details-marker {
+    display: none;
+}
+
+.profile-setting > summary::after {
+    content: "";
+    flex: 0 0 auto;
+    width: var(--space-5);
+    height: var(--space-5);
+    background-color: currentColor;
+    -webkit-mask: url("../assets/icons/chevron-down.svg") no-repeat center / contain;
+    mask: url("../assets/icons/chevron-down.svg") no-repeat center / contain;
+}
+
+.profile-setting[open] > summary::after {
+    transform: rotate(180deg);
+}
+
+.profile-setting[open] > summary {
+    margin-bottom: var(--space-2);
+}
+
+.profile-setting[open] > *:not(summary) {
+    margin-top: var(--space-2);
+}
+
+.profile-setting[open] > h3 {
+    margin-top: var(--space-4);
+}
+
+.profile-setting[open] > p {
+    margin-top: var(--space-1);
+}
+
+.skill-level {
+    margin-bottom: var(--space-3);
 }
 
 .profile-setting > h3,
@@ -2536,7 +2605,7 @@ main h1 {
 }
 
 .contract-status {
-    color: var(--color-success);
+    color: var(--color-success-text);
 }
 
 .profile-option {
@@ -2605,6 +2674,24 @@ main h1 {
 
 .skill-level input {
     accent-color: var(--color-primary-default);
+}
+
+@media (max-width: 380px) {
+    .skill-level {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .skill-level label {
+        padding: var(--space-2) var(--space-3);
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .skill-level input {
+        flex: 0 0 auto;
+        width: auto;
+    }
 }
 
 .profile-page .save-profile-button {
