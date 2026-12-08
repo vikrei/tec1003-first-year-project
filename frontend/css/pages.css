@@ -661,7 +661,6 @@ a.dashboard-card:focus-visible {
     gap: var(--space-5);
 }
 
-.courses-page > .back-link { font-size: var(--font-size-body); }
 .courses-page .page-intro h1 { margin-bottom: var(--space-6); }
 .courses-page .page-intro h2 { margin-bottom: var(--space-2); font-size: var(--font-size-heading-3); }
 .courses-page .page-intro p,
@@ -859,8 +858,6 @@ a.dashboard-card:focus-visible {
 
 .my-courses-page > .back-link {
     margin-bottom: var(--space-4);
-    font-size: var(--font-size-body);
-    font-weight: var(--font-weight-regular);
 }
 
 .my-courses-page .page-intro h1 {
@@ -1125,7 +1122,7 @@ main h1 {
     font-size: var(--font-size-body);
 }
 
-.bottom-navigation a.active {
+.bottom-navigation a[aria-current="page"] {
     font-weight: var(--font-weight-semibold);
     border-color: var(--color-focus-bottom-nav);
 
@@ -1171,7 +1168,7 @@ main h1 {
     color: var(--color-secondary-default);
 }
 
-.admin-page .bottom-navigation a.active {
+.admin-page .bottom-navigation a[aria-current="page"] {
     color: var(--color-text-dark-bg);
 }
 
@@ -3568,10 +3565,6 @@ main h1 {
         padding: var(--space-4) 0 0;
     }
 
-    .inbox-page > .back-link {
-        margin-bottom: var(--space-5);
-    }
-
     .inbox-page > .page-intro {
         width: min(100%, var(--inbox-content-width));
         margin-inline: auto;
@@ -4345,10 +4338,6 @@ main h1 {
 
 .course-certificate-page {
     align-items: center;
-}
-
-.course-certificate-page > .back-link {
-    align-self: flex-start;
 }
 
 .course-certificate {
