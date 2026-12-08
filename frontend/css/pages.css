@@ -995,6 +995,13 @@ a.dashboard-card:focus-visible {
     font-weight: var(--font-weight-semibold);
 }
 
+.my-course-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
 .study-group,
 .passed-courses,
 .certificates { margin-top: var(--space-5); }
@@ -1010,6 +1017,7 @@ a.dashboard-card:focus-visible {
     border-radius: var(--radius-default);
     background: var(--color-card-background);
     text-align: left;
+    color: var(--color-text-light-bg);
 }
 
 .study-group-card h3,
@@ -1021,6 +1029,41 @@ a.dashboard-card:focus-visible {
 
 .create-group-button > span:last-child { display: flex; flex-direction: column; }
 .create-group-button small { color: var(--color-sub-caption); font-size: var(--font-size-caption); line-height: var(--line-height-caption); }
+
+.my-courses-page .other-courses {
+    min-height: calc(var(--space-9) * 2);
+    padding: var(--space-5);
+    margin-top: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-4);
+    border-radius: var(--radius-default);
+    background: var(--color-card-background);
+    text-align: left;
+}
+
+.my-courses-page .other-courses h2 {
+    font-size: var(--font-size-heading-3);
+    line-height: var(--line-height-heading-3);
+}
+
+.my-courses-page .other-courses a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.my-courses-page .other-courses a::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 1.25em;
+    height: 1.25em;
+    background-color: currentColor;
+    -webkit-mask: url("../assets/icons/arrow-right.svg") no-repeat center / contain;
+    mask: url("../assets/icons/arrow-right.svg") no-repeat center / contain;
+}
 
 .passed-course-card,
 .certificate-card {
@@ -1041,8 +1084,8 @@ a.dashboard-card:focus-visible {
 .certificate-description {
     margin: 0 0 var(--space-1);
     color: var(--color-sub-caption);
-    font-size: var(--font-size-caption);
-    line-height: var(--line-height-caption);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
 }
 
 .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
@@ -3395,10 +3438,8 @@ main h1 {
         padding: var(--space-4);
         display: flex;
         flex-direction: column;
-        border: 0;
-        border-top: 1px solid var(--color-card-stroke);
-        border-bottom: 1px solid var(--color-card-stroke);
-        border-radius: 0;
+        border: 1px solid var(--color-card-stroke);
+        border-radius: var(--radius-default);
     }
 
     .my-courses-page .passed-intro h3,
@@ -3444,11 +3485,9 @@ main h1 {
     }
 
     .my-courses-page .certificate-card {
-        padding: 0 var(--space-4) var(--space-4);
-        border: 0;
-        border-bottom: 1px solid var(--color-card-stroke);
-        border-radius: 0;
-        background: transparent;
+        padding: var(--space-4);
+        border: 1px solid var(--color-card-stroke);
+        border-radius: var(--radius-default);
     }
 
     .my-courses-page .certificate-card .resource-grid {
