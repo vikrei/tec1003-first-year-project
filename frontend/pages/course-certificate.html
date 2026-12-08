@@ -36,16 +36,32 @@
     </header>
 
     <main class="course-certificate-page">
-        <a class="back-link" href="my-courses.html">← Back to My Courses</a>
+        <a class="back-link" href="quiz.html">Back</a>
+        <header class="quiz-course-header">
+            <p>Build Pie Charts with React</p>
+        </header>
+
+        <section class="certificate-overview" aria-labelledby="certificate-overview-title">
+            <h1 id="certificate-overview-title">Course Overview &amp; Certificate</h1>
+            <h2>What we covered:</h2>
+            <p>Task 1 - Creating Pie Charts with React, choose a suitable library and creating a basic Pie Chart from it.</p>
+            <p>Task 2 - Apply Data to your Pie Chart, how to visualize the desired data.</p>
+            <p>Real Life Application - Pie Charts can be used on many different occasions.</p>
+        </section>
+
         <article class="course-certificate" aria-labelledby="certificate-title" data-certificate-content hidden>
             <p class="certificate-eyebrow">Certificate of Completion</p>
-            <h1 id="certificate-title">Build Pie Charts with React</h1>
+            <h2 id="certificate-title">Build Pie Charts with React</h2>
             <p>This certifies that</p>
-            <h2>Alex Liland</h2>
+            <h3>Alex Liland</h3>
             <p>has completed the course and passed the final quiz with a perfect score.</p>
             <p class="certificate-date">Awarded <time data-certificate-date></time></p>
         </article>
         <button class="certificate-print-button" type="button" data-print-certificate>Print Certificate</button>
+
+        <p class="certificate-divider">or</p>
+        <a class="certificate-link certificate-link-primary" href="my-courses.html">Go to My Courses</a>
+        <a class="certificate-link certificate-link-ghost" href="courses.html">Go to Course Catalogue</a>
     </main>
 
     <button type="button" class="ask-ai-button">Ask AI</button>

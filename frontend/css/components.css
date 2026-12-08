@@ -460,11 +460,31 @@
 ========================== */
 
 .back-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
 
     margin-bottom: var(--space-5);
 
-    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-light-bg);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-regular);
+}
+
+.back-link::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 1.25em;
+    height: 1.25em;
+    background-color: currentColor;
+    -webkit-mask: url("../assets/icons/arrow-left.svg") no-repeat center / contain;
+    mask: url("../assets/icons/arrow-left.svg") no-repeat center / contain;
+}
+
+@media (min-width: 700px) {
+    .back-link {
+        gap: var(--space-2);
+    }
 }
 
 
