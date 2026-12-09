@@ -655,10 +655,14 @@ a.dashboard-card:focus-visible {
     width: min(100%, var(--mobile-content-max-width));
     min-height: calc(100vh - var(--space-9));
     margin-inline: auto;
-    padding: var(--space-6) var(--mobile-page-margin) calc(var(--space-9) + var(--space-9));
+    padding: var(--space-4) var(--mobile-page-margin) calc(var(--space-9) + var(--space-9));
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
+}
+
+.courses-page > .back-link {
+    margin-bottom: 0;
 }
 
 .courses-page .page-intro h1 { margin-bottom: var(--space-6); }
@@ -699,12 +703,33 @@ a.dashboard-card:focus-visible {
 .course-filters select {
     width: 100%;
     min-height: var(--control-height);
-    padding-inline: var(--space-4);
+    padding-inline: var(--space-4) calc(var(--space-4) + 1.25em + var(--space-2));
     border: 1px solid var(--color-primary-default);
     border-radius: var(--radius-default);
     background: var(--color-secondary-default);
     color: var(--color-text-light-bg);
     font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+}
+/* altered chevron for filter select */
+.select-wrapper {
+    position: relative;
+    color: var(--color-text-light-bg);
+}
+
+.select-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: var(--space-4);
+    width: 1.25em;
+    height: 1.25em;
+    transform: translateY(-50%);
+    background-color: currentColor;
+    -webkit-mask: url("../assets/icons/chevron-down.svg") no-repeat center / contain;
+    mask: url("../assets/icons/chevron-down.svg") no-repeat center / contain;
+    pointer-events: none;
 }
 
 .course-filters select:hover { background: var(--color-secondary-hover); }
@@ -899,10 +924,6 @@ a.dashboard-card:focus-visible {
     width: min(100%, var(--mobile-content-max-width));
     margin-inline: auto;
     padding: var(--space-4) var(--mobile-page-margin) calc(var(--space-9) + var(--space-5));
-}
-
-.my-courses-page > .back-link {
-    margin-bottom: var(--space-4);
 }
 
 .my-courses-page .page-intro h1 {
@@ -3736,6 +3757,10 @@ main h1 {
         padding: var(--space-4) 0 0;
     }
 
+        .inbox-page > .back-link {
+        margin-bottom: var(--space-7);
+    }
+
     .inbox-page > .page-intro {
         width: min(100%, var(--inbox-content-width));
         margin-inline: auto;
@@ -3927,8 +3952,9 @@ main h1 {
         font-size: var(--font-size-body);
     }
 
-    .courses-page .course-filters select {
+    .courses-page .course-filters .select-wrapper {
         width: min(100%, calc(var(--space-9) * 4));
+        min-width: 0;
     }
 
     .courses-page .course-list {
