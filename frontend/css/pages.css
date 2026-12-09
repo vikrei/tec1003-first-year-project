@@ -110,6 +110,14 @@ body:is(.home-page, .login-page-body) {
     justify-content: center;
 
     border-radius: var(--radius-default);
+    flex-direction: column;
+    padding: var(--space-2) var(--space-4);
+    text-align: center;
+}
+
+.hero-actions .button-note {
+    font-size: var(--font-size-caption);
+    font-weight: normal;
 }
 
 .hero-actions .button:first-child {
@@ -1389,7 +1397,8 @@ main h1 {
     }
 
     .home-page .hero-actions .button {
-        flex: 0 1 calc(var(--space-9) * 2 + var(--space-4));
+        flex: 0 1 calc(var(--space-9) * 3);
+        align-self: stretch;
     }
 
     .home-page .about-mission {
