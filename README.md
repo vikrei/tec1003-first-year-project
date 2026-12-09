@@ -146,6 +146,7 @@ The `backend/venv/` folder and the database file `backend/course_portal.db` are 
 | `courses-page.js` | Filters on the course overview |
 | `profile-menu.js` | Profile dropdown menu; "Log out" ends the session through the backend |
 | `theme-toggle.js` | Light and dark mode toggle |
+| `profile-sections.js` | Profile script opens sections above 700px |
 | `footer-modals.js` | Information pop-ups in the footer |
 | `dashboard-tutorial.js` | Tutorial on the student dashboard |
 | `lesson.js` | Lesson tabs and task navigation; records reached tasks through the backend |
