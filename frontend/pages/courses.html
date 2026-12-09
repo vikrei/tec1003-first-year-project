@@ -69,15 +69,17 @@
             </div>
 
             <label class="filter-label" for="course-category">Filter</label>
-            <select id="course-category" name="course-category">
-                <option value="all">All</option>
-                <option value="react">React</option>
-                <option value="python">Python</option>
-                <option value="design">Design Systems</option>
-                <option value="uiux">UI/UX</option>
-                <option value="data">Data</option>
-                <option value="ai">AI</option>
-            </select>
+            <div class="select-wrapper">
+                <select id="course-category" name="course-category">
+                    <option value="all">All</option>
+                    <option value="react">React</option>
+                    <option value="python">Python</option>
+                    <option value="design">Design Systems</option>
+                    <option value="uiux">UI/UX</option>
+                    <option value="data">Data</option>
+                    <option value="ai">AI</option>
+                </select>
+            </div>
         </section>
 
         <section class="course-results-panel" aria-label="Course results">
@@ -136,7 +138,7 @@
             </article>
             </section>
 
-            <button type="button" class="course-more" aria-expanded="false">3 more results <span aria-hidden="true">⌄</span></button>
+            <button type="button" class="course-more" aria-expanded="false">3 more results</button>
         </section>
 
         <section class="suggested-courses" aria-label="Suggested courses">

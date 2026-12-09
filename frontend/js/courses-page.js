@@ -37,9 +37,9 @@
         if (moreButton) {
             moreButton.hidden = hasActiveFilter() || (!showAll && hiddenExtraCount === 0);
             moreButton.setAttribute("aria-expanded", String(showAll));
-            moreButton.innerHTML = showAll
-                ? 'Show fewer results <span aria-hidden="true">⌃</span>'
-                : `${hiddenExtraCount} more ${hiddenExtraCount === 1 ? "result" : "results"} <span aria-hidden="true">⌄</span>`;
+            moreButton.textContent = showAll
+                ? "Show fewer results"
+                : `${hiddenExtraCount} more ${hiddenExtraCount === 1 ? "result" : "results"}`;
         }
     };
 

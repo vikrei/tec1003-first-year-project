@@ -138,6 +138,10 @@
     box-shadow: 0 4px 16px color-mix(in srgb, var(--color-black) 16%, transparent);
 }
 
+[data-theme="dark"] .account-profile-menu {
+    background-color: var(--color-card-background);
+}
+
 .account-profile-menu[hidden] {
     display: none;
 }
