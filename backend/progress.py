@@ -1,5 +1,7 @@
 """progress rules for the course portal: steps reached, percent, quiz result"""
 
+from uuid import uuid4
+
 from database import get_connection
 import error_messages as messages
 from quiz_answers import check_answers, is_complete
@@ -62,7 +64,7 @@ def record_step(user_id, slug, position):
             return False, messages.COURSE_NOT_FOUND, 404
 
         steps = connection.execute(
-            "SELECT id, position FROM steps WHERE course_id = ? ORDER BY position",
+            "SELECT id, position, title FROM steps WHERE course_id = ? ORDER BY position",
             (course["id"],),
         ).fetchall()
         step = next((s for s in steps if s["position"] == position), None)
@@ -78,10 +80,17 @@ def record_step(user_id, slug, position):
         if any(s["id"] not in reached_ids for s in steps if s["position"] < position):
             return False, messages.EARLIER_STEPS_FIRST, 409
 
-        connection.execute(
+        saved_step = connection.execute(
             "INSERT OR IGNORE INTO progress (user_id, step_id) VALUES (?, ?)",
             (user_id, step["id"]),
         )
+        if saved_step.rowcount:
+            connection.execute(
+                "INSERT INTO activity_events "
+                "(user_id, course_id, event_type, detail, source_key) "
+                "VALUES (?, ?, 'step_reached', ?, ?)",
+                (user_id, course["id"], step["title"], f"progress:{uuid4().hex}"),
+            )
         connection.commit()
         return True, "Step saved.", 200
     finally:
@@ -131,10 +140,22 @@ def submit_quiz(user_id, slug, submitted):
 
         result = check_answers(submitted)
         if not already_passed:
-            connection.execute(
+            attempt = connection.execute(
                 "INSERT INTO quiz_attempts (user_id, course_id, correct_count, passed) "
                 "VALUES (?, ?, ?, ?)",
                 (user_id, course["id"], result["score"], int(result["passed"])),
+            )
+            connection.execute(
+                "INSERT INTO activity_events "
+                "(user_id, course_id, event_type, detail, source_key) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (
+                    user_id,
+                    course["id"],
+                    "course_completed" if result["passed"] else "quiz_attempt",
+                    f"Score: {result['score']}/4",
+                    f"quiz:{attempt.lastrowid}",
+                ),
             )
             connection.commit()
             attempts += 1
@@ -164,14 +185,20 @@ def reset_course(user_id, slug):
             "DELETE FROM quiz_attempts WHERE user_id = ? AND course_id = ?",
             (user_id, course["id"]),
         )
+        connection.execute(
+            "INSERT INTO activity_events "
+            "(user_id, course_id, event_type, detail, source_key) "
+            "VALUES (?, ?, 'course_reset', ?, ?)",
+            (user_id, course["id"], course["title"], f"reset:{uuid4().hex}"),
+        )
         connection.commit()
         return True, "Course reset.", 200
     finally:
         connection.close()
 
 
-def admin_insights(slug):
-    """return the overview of all students for a course, or None if the course is unknown"""
+def admin_insights(slug, date_from=None, date_to=None):
+    """return current course insights and persistent events for an optional date range"""
     connection = get_connection()
     try:
         course = get_course(connection, slug)
@@ -211,10 +238,64 @@ def admin_insights(slug):
                 }
             )
 
+        event_conditions = ["e.course_id = ?"]
+        event_parameters = [course["id"]]
+        if date_from:
+            event_conditions.append("date(e.occurred_at) >= date(?)")
+            event_parameters.append(date_from)
+        if date_to:
+            event_conditions.append("date(e.occurred_at) <= date(?)")
+            event_parameters.append(date_to)
+
+        stored_events = connection.execute(
+            "SELECT e.user_id, u.name, e.event_type, e.detail, e.occurred_at "
+            "FROM activity_events e JOIN users u ON u.id = e.user_id WHERE "
+            + " AND ".join(event_conditions)
+            + " ORDER BY e.occurred_at DESC, e.id DESC",
+            event_parameters,
+        ).fetchall()
+        event_titles = {
+            "step_reached": ("progress", "reached"),
+            "quiz_attempt": ("quiz", "submitted a quiz attempt"),
+            "course_completed": ("completion", "completed the course"),
+            "course_reset": ("reset", "restarted the course"),
+        }
+        events = []
+        for event in stored_events:
+            event_type, description = event_titles[event["event_type"]]
+            title = (
+                f"{event['name']} {description} {event['detail']}"
+                if event["event_type"] == "step_reached"
+                else f"{event['name']} {description}"
+            )
+            events.append(
+                {
+                    "user_id": event["user_id"],
+                    "type": event_type,
+                    "title": title,
+                    "detail": (
+                        course["title"]
+                        if event["event_type"] in ("step_reached", "course_reset")
+                        else event["detail"]
+                    ),
+                    "occurred_at": event["occurred_at"],
+                }
+            )
+        active_student_ids = {event["user_id"] for event in events}
+        active_course_count = connection.execute(
+            "SELECT COUNT(*) FROM courses"
+        ).fetchone()[0]
+
         return {
             "course": course["title"],
             "student_count": len(rows),
             "passed_count": sum(1 for row in rows if row["passed"]),
+            "active_student_count": len(active_student_ids),
+            "active_course_count": active_course_count,
+            "period_completion_count": sum(
+                1 for event in events if event["type"] == "completion"
+            ),
+            "events": events,
             "students": rows,
         }
     finally:

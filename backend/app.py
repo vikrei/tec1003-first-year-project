@@ -1,7 +1,7 @@
 """Flask app that serves the frontend, help API and mock log in"""
 
 import os
-from datetime import timedelta
+from datetime import date, timedelta
 
 from flask import Flask, redirect, request, jsonify, session
 
@@ -137,7 +137,19 @@ def admin_insights_overview(slug):
     if user["role"] != "admin":
         return jsonify({"error": messages.ADMINS_ONLY}), 403
 
-    insights = admin_insights(slug)
+    date_from = request.args.get("from")
+    date_to = request.args.get("to")
+    try:
+        parsed_from = date.fromisoformat(date_from) if date_from else None
+        parsed_to = date.fromisoformat(date_to) if date_to else None
+    except ValueError:
+        return jsonify({"error": messages.INVALID_DATE_RANGE}), 400
+    if (date_from and parsed_from is None) or (date_to and parsed_to is None):
+        return jsonify({"error": messages.INVALID_DATE_RANGE}), 400
+    if parsed_from and parsed_to and parsed_from > parsed_to:
+        return jsonify({"error": messages.INVALID_DATE_RANGE}), 400
+
+    insights = admin_insights(slug, date_from=date_from, date_to=date_to)
     if insights is None:
         return jsonify({"error": messages.COURSE_NOT_FOUND}), 404
     return jsonify(insights)

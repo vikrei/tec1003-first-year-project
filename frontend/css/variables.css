@@ -83,6 +83,7 @@
     --mobile-content-max-width: 520px;
     --desktop-content-max-width: 1024px;
     --desktop-header-width: 1440px;
+    --admin-dashboard-content-width: calc(var(--desktop-header-width) - var(--space-9) - var(--space-9));
     --mobile-header-height: calc(var(--space-9) + var(--space-5));
     --desktop-header-height: calc(var(--space-9) + var(--space-5));
     --desktop-header-avatar-size: var(--space-7);

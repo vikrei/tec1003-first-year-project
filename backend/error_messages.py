@@ -20,6 +20,7 @@ EARLIER_STEPS_FIRST = "Please finish the earlier steps first."
 FINISH_TASKS_FIRST = "Please finish all tasks before you take the quiz."
 ANSWER_ALL_QUESTIONS = "Please answer all questions."
 ATTEMPTS_USED_UP = "All three quiz attempts were used. Please restart the course."
+INVALID_DATE_RANGE = "Please enter a valid date range."
 
 QUESTION_REQUIRED = "Please enter a question."
 

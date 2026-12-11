@@ -15,9 +15,9 @@ The files are listed by role: first the application, then its helper files, then
 
 | File | Content |
 |---|---|
-| `app.py` | Flask app: routes for login, progress, quiz, reset, admin insights and the assistant, serves the frontend and creates the database on the first start |
-| `database.py` | Database schema (five tables), connection helper and the demo data (two users, one course, five steps) |
-| `progress.py` | Rules for progress, quiz attempts, reset and the admin insights |
+| `app.py` | Flask app: routes for login, progress, quiz, reset, date-filtered admin insights and the assistant, serves the frontend and creates the database on the first start |
+| `database.py` | Database schema (six tables), connection helper and the demo data (two users, one course, five steps) |
+| `progress.py` | Rules for progress, quiz attempts, reset and the admin dashboard statistics and activity events |
 | `quiz_answers.py` | The correct quiz answers and the check of a submission (the answers stay in the backend) |
 | `help_answers.py` | Prepared answers of the AI assistant |
 | `error_messages.py` | All error texts the backend sends to the frontend |
@@ -39,8 +39,11 @@ The database file `course_portal.db` is created on the first start of the app. I
 | `steps` | a step of a course | `id`, `course_id`, `position`, `title`, `percent` |
 | `progress` | a step a user has reached | `user_id`, `step_id`, `completed_at` |
 | `quiz_attempts` | one quiz attempt | `id`, `user_id`, `course_id`, `submitted_at`, `correct_count`, `passed` |
+| `activity_events` | a permanent activity record | `id`, `user_id`, `course_id`, `event_type`, `detail`, `occurred_at`, `source_key` |
 
 The 100 % of a passed course is not saved as a step. The backend calculates it when a passed quiz attempt exists.
+
+`progress.completed_at`, `quiz_attempts.submitted_at` and `activity_events.occurred_at` use SQLite's `CURRENT_TIMESTAMP` (UTC). The append-only `activity_events` table provides the dates shown in the admin dashboard activity feed and powers its period filter. Existing progress and quiz records are copied into this table when the backend starts after the update.
 
 ## Progress, quiz, reset and access rules
 
@@ -54,8 +57,33 @@ The 100 % of a passed course is not saved as a step. The backend calculates it w
 
 - **Progress:** A step counts when the user reaches it. The earlier steps must be reached first, otherwise the backend answers `409`. The progress is the percent of the highest reached step, and 100 % if the quiz was passed.
 - **Quiz:** It is only accepted after step 5 was reached. All four answers must be right to pass. After each attempt the backend returns the correct answer for every question. After three wrong attempts the fourth one gets a `409`, and after a pass no new attempt is counted.
-- **Reset:** It deletes the progress and the quiz attempts of the user for the course, so the user can start again (the "Restart Course" button in the frontend).
+- **Reset:** It deletes the current progress and quiz attempts so the user can start again (the "Restart Course" button in the frontend). It adds a `course_reset` event to `activity_events`; earlier events stay in the log.
 - **Access:** Without a login the backend answers `401` ("Please log in first."). The admin insights are only for admins, students get `403`.
+
+## Admin dashboard data
+
+The admin dashboard reads its figures from `GET /api/admin/insights/<slug>`. When Alex reaches a course step, `record_step` saves the current state in `progress` and appends a `step_reached` event. A quiz submission is saved in `quiz_attempts` and appended as either `quiz_attempt` or `course_completed`. Reloading the admin dashboard or changing its period filter requests the data again, so new activity appears there.
+
+The `students` list and `passed_count` describe the current course state. The activity feed is historical: resetting a course clears the current progress and attempts, but keeps previous activity and adds an event saying Alex restarted the course. If he reaches steps or passes the quiz again, those actions add new events. This lets the dashboard show both his current progress and the course history.
+
+The endpoint accepts optional inclusive date bounds in ISO format. They can be used individually or together:
+
+```text
+GET /api/admin/insights/build-pie-charts-react?from=2026-12-01&to=2026-12-10
+```
+
+The response keeps the all-time `students` status and `passed_count`, and also returns period-based fields:
+
+| Field | Meaning |
+|---|---|
+| `active_student_count` | Distinct students with at least one activity event in the selected period, including a course restart |
+| `active_course_count` | Courses in the catalogue; this demo currently has one |
+| `period_completion_count` | Course completion events in the selected period |
+| `events` | Step reached, quiz attempt, course completion and course restart events in the selected period, newest first, with `type`, `title`, `detail` and `occurred_at` |
+
+Each item in `students` includes the student's current all-time progress, step, quiz attempts, latest score and pass date. The date filter applies to activity events and period counts; it does not rewind a student's current progress to an earlier date. Invalid dates or a start date after the end date return `400` with `INVALID_DATE_RANGE`.
+
+The dashboard only reports events the database actually records. It does not report registrations, demographics or time spent learning because the current schema does not store those details. The CSV export is created by the frontend from the filtered `events` returned here.
 
 ## Error messages
 
@@ -67,6 +95,7 @@ All error texts are found in `error_messages.py`. Every error response of the AP
 | 400 | Step is not sent as a number | Something went wrong while saving your progress. Please try again. |
 | 400 | Quiz submitted without all answers | Please answer all questions. |
 | 400 | Help question is empty | Please enter a question. |
+| 400 | Invalid admin insights date or start date after end date | Please enter a valid date range. |
 | 401 | Not logged in | Please log in first. |
 | 403 | Student opens the admin dashboard | This page is only available for admins. |
 | 404 | User not found | We could not find this account. Please check your login details and try again. |

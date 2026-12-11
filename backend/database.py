@@ -42,6 +42,16 @@ CREATE TABLE IF NOT EXISTS quiz_attempts (
     correct_count INTEGER NOT NULL,
     passed INTEGER NOT NULL CHECK (passed IN (0, 1))
 );
+
+CREATE TABLE IF NOT EXISTS activity_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users (id),
+    course_id INTEGER NOT NULL REFERENCES courses (id),
+    event_type TEXT NOT NULL,
+    detail TEXT NOT NULL,
+    occurred_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    source_key TEXT NOT NULL UNIQUE
+);
 """
 
 
@@ -58,6 +68,24 @@ def create_tables():
     connection = get_connection()
     try:
         connection.executescript(SCHEMA)
+        # Preserve the activity already present in databases created before
+        # the append-only event log existed. Stable keys make this safe to run
+        # every time the application starts.
+        connection.execute(
+            "INSERT OR IGNORE INTO activity_events "
+            "(user_id, course_id, event_type, detail, occurred_at, source_key) "
+            "SELECT p.user_id, s.course_id, 'step_reached', s.title, "
+            "p.completed_at, 'legacy:progress:' || p.user_id || ':' || p.step_id "
+            "FROM progress p JOIN steps s ON s.id = p.step_id"
+        )
+        connection.execute(
+            "INSERT OR IGNORE INTO activity_events "
+            "(user_id, course_id, event_type, detail, occurred_at, source_key) "
+            "SELECT q.user_id, q.course_id, "
+            "CASE WHEN q.passed = 1 THEN 'course_completed' ELSE 'quiz_attempt' END, "
+            "'Score: ' || q.correct_count || '/4', q.submitted_at, "
+            "'legacy:quiz:' || q.id FROM quiz_attempts q"
+        )
         connection.commit()
     finally:
         connection.close()
