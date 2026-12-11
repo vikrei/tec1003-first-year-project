@@ -25,6 +25,7 @@ if (profileMenuButton) {
 
     const links = isAdmin
         ? [
+              { href: "admin-inbox.html", label: "Inbox", icon: icons.inbox },
               { href: "admin-profile.html", label: "Profile & Settings", icon: icons.settings },
               { href: "index.html", label: "Log out", icon: icons.logout, isLogout: true },
           ]
