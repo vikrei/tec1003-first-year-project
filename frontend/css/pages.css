@@ -424,9 +424,99 @@ body:is(.home-page, .login-page-body) {
     font-size: var(--font-size-caption);
     line-height: var(--line-height-caption);
 }
+/* content tutorial*/
+button.tutorial-card-content {
+    width: 100%;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tutorial-card-text {
+    display: block;
+    min-width: 0;
+}
+
+.tutorial-card-lead,
+.tutorial-card-description {
+    display: block;
+}
 
 .tutorial-card[hidden] {
     display: none;
+}
+
+.tutorial-card-content[hidden],
+.tutorial-guide[hidden] {
+    display: none;
+}
+
+.tutorial-guide {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    border-radius: var(--radius-default);
+    background: var(--color-card-background);
+}
+
+.tutorial-guide h3 {
+    font-size: var(--font-size-body);
+    font-weight: normal;
+}
+
+.tutorial-guide h3:first-child {
+    font-size: var(--font-size-heading-3);
+    font-weight: var(--font-weight-semibold);
+}
+
+.tutorial-guide-intro {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-divider);
+    color: var(--color-sub-caption);
+}
+
+.tutorial-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    counter-reset: tutorial-step;
+}
+
+.tutorial-steps li {
+    display: grid;
+    grid-template-columns: var(--space-6) minmax(0, 1fr);
+    column-gap: var(--space-3);
+    align-items: start;
+    counter-increment: tutorial-step;
+}
+
+.tutorial-steps li::before {
+    content: counter(tutorial-step);
+    content: counter(tutorial-step) / "";
+    grid-row: 1 / span 2;
+    width: var(--space-6);
+    height: var(--space-6);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-icon-background);
+    color: var(--color-black);
+}
+
+.tutorial-steps strong {
+    font-weight: normal;
+}
+
+.tutorial-steps span,
+.tutorial-guide > p:last-child {
+    color: var(--color-sub-caption);
+    font-size: var(--font-size-caption);
+    line-height: var(--line-height-caption);
 }
 
 .tutorial-show {

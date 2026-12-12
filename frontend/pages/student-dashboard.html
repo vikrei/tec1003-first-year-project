@@ -50,20 +50,43 @@
         <div class="dashboard-side-panel">
             <button type="button" class="tutorial-show" hidden>Show platform quick guide</button>
 
-            <section class="tutorial-card">
+            <section class="tutorial-card" aria-labelledby="tutorial-heading">
                 <div class="tutorial-card-header">
-                    <h2>New User?</h2>
+                    <h2 id="tutorial-heading">New User?</h2>
                     <button type="button" class="tutorial-dismiss" aria-label="Hide platform quick guide">&times;</button>
                 </div>
 
-                <div class="tutorial-card-content">
+                <button type="button" class="tutorial-card-content tutorial-open">
                     <span class="tutorial-icon" aria-hidden="true">
                         <img src="../assets/icons/open-book.svg" alt="">
                     </span>
-                    <div>
-                        <p class="tutorial-card-lead">Click this card for a quick tutorial</p>
-                        <p class="tutorial-card-description">Learn how to navigate your dashboard and features. You can find more details under Profile Settings.</p>
-                    </div>
+                    <span class="tutorial-card-text">
+                        <span class="tutorial-card-lead">Click this card for a quick tutorial</span>
+                        <span class="tutorial-card-description">Learn about your dashboard and features. You can also ask our AI Agent.</span>
+                    </span>
+                </button>
+
+                <div class="tutorial-guide" hidden>
+                    <h3 tabindex="-1">Step-by-step guide</h3>
+                    <p class="tutorial-guide-intro">Follow these steps to get familiar with your learning dashboard.</p>
+
+                    <ol class="tutorial-steps">
+                        <li>
+                            <strong>Explore your quick-access cards</strong>
+                            <span>Tap My Courses, Progress, or Certificates to jump into each section.</span>
+                        </li>
+                        <li>
+                            <strong>Check your Course Progress</strong>
+                            <span>Get an overview on your Dashboard or navigate to My Courses for more details.</span>
+                        </li>
+                        <li>
+                            <strong>Profile Settings, Skills and Interests</strong>
+                            <span>Keep your profile up to date and tell us more about you. We will recommend suitable courses.</span>
+                        </li>
+                    </ol>
+
+                    <h3>Need more help?</h3>
+                    <p>Use the Ask AI button to get quick answers about the subject you're interested in.</p>
                 </div>
             </section>
             <img class="dashboard-tutorial-arrow" src="../assets/icons/blue-arrow.svg" alt="">
