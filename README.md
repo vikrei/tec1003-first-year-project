@@ -1,9 +1,5 @@
 # Highcharts Course Portal
 
-> **Status:** work in progress. This README is the current state of the project (02.12.2026) and will be updated as features are added and changes are made.
-
-Our solution for a responsive course portal for Highsoft's Highcharts learning content. It was built for the TEC1003 First Year Industry Project at Oslo Nye Fagskole 2026.
-
 ## Foundations
 
 **Target User by UX Research**: Our primary target user is an intermediate online learner who has already completed or taken part in several online courses and is generally comfortable using digital learning platforms. They understand common course structures, navigation patterns, lessons, tasks, and progress tracking, and do not need extensive guidance on how an online course platform itself works.
@@ -228,7 +224,7 @@ ai-assistant.js shows the answer and its links in the conversation
 |---|---|
 | Student and admin pages (HTML, CSS) | Built as static pages, now with routing |
 | Light and dark mode | Working |
-| Filters on the course overview | Working (will be up for re-evaluation) |
+| Filters on the course overview | Working |
 | Progress tracker on the dashboard | Reads the demo course progress from the backend |
 | Example lesson flow | Frontend lesson content with reached steps saved by the backend |
 | Login and logout | Mock login (`login.js`, the role selection sets the backend session cookie) and a real logout that ends the session in the backend |
@@ -240,7 +236,7 @@ ai-assistant.js shows the answer and its links in the conversation
 | Error handling | Friendly error texts from one file (`error_messages.py`), JSON errors for the API, the pages 404 and 500 for the browser, and a 10 second timeout in the frontend |
 | Loading state | Placeholder (skeleton) on the admin insights block while the data loads, not yet on the student pages |
 | Automated tests | 51 backend tests for login, logout, progress, quiz, reset, admin insights, the assistant and the error answers |
-| Course Enrollments | Not built, a course is started directly from All Courses or My Courses |
+| Course Enrollments | Partially built, a course is started directly from All Courses or My Courses, until now every course is free of charge |
 
 ## Technical main decisions
 
