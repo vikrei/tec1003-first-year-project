@@ -260,7 +260,7 @@ ai-assistant.js shows the answer and its links in the conversation
 - **The assistant gives prepared answers only.** It matches keywords to a fixed list of topics. Questions outside these topics get a fallback answer with suggested links.
 - **Login is a mock.** There is no real authentication, no password and no real user accounts. The login only chooses one of two dummy users (a student and an admin) from the database. The session cookie is signed with a fixed demo key that is part of the public code, so anyone who reads the code could forge it. This is fine for a demo, but it must be replaced in a real product. The student pages stay reachable without a login, but the backend answers "Please log in first." (status 401) when progress or the quiz is requested without one. The admin pages show only a message when there is no admin login.
 - **The course demo uses one seeded student and one course.** The frontend saves reached steps when their pages are opened, checks quiz answers through the backend, and allows a restart that clears course progress and attempts.
-- **Tested setup:** the setup instructions were tested on Linux (Ubuntu) with Python 3.12, using a fresh clone of the repository on 02.11.2026. The Windows and macOS instructions have not been tested yet.
+- **Tested setup:** the setup instructions were successfully tested on Linux (Ubuntu) with Python 3.12,Windows and macOS within 13.12.2026.
 - **The pages follow the Figma design, but they are not identical.** Some elements exist only in the design, and some details were adapted during development. The reasons are explained in the project report.
 - **The numbers in the cards on the admin dashboard are placeholders.** Only the block with the progress and quiz results of the students is loaded from the backend.
 - **Hiding something in the browser is no protection.** What a visitor may see is decided by the backend (status 401 and 403). The frontend only reacts to its answers.
@@ -278,7 +278,7 @@ ai-assistant.js shows the answer and its links in the conversation
 
 ## Acknowledgements
 
-AI tools (Claude and Codex) were used during development for support with code logic, debugging and ideas. We reviewed and tested the results and made the design and technical decisions.
+AI tools like Claude and Codex were used during development for support with code logic, debugging and ideas. We reviewed and tested the results and made the design and technical decisions.
 
 ### License
 
