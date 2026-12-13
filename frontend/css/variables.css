@@ -34,9 +34,9 @@
     --color-disabled-default: #f3f4f6;
     --color-disabled-stroke: #525572;
 
-    --color-danger: #ef4444;
+    --color-danger: #dc2626;
     --color-attention: #f59e0b;
-    --color-success: #10b981;
+    --color-success: #047857;
     --color-danger-text: #b33333; /* danger scale: Dark */
     --color-success-text: #0a6f4d; /* success scale: Dark :hover */
 
