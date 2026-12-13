@@ -1275,13 +1275,64 @@ a.dashboard-card:focus-visible {
 .resource-grid h3 { font-size: var(--font-size-body); line-height: var(--line-height-body); font-weight: var(--font-weight-semibold); }
 .resource-grid p { font-size: var(--font-size-caption); line-height: var(--line-height-caption); }
 
-.revise-button {
+.course-progress-actions {
     width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.course-progress-actions .course-button,
+.course-progress-actions .course-reset-button {
+    flex: 1 1 120px;
+    min-width: 0;
+}
+
+.course-progress-actions .course-button {
+    width: auto;
+    margin-top: 0;
+}
+
+.course-reset-button {
     min-height: var(--control-height);
-    margin-top: var(--space-4);
+    padding: var(--space-2) var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-danger-text);
     border-radius: var(--radius-default);
-    background: var(--color-secondary-default);
-    font-size: var(--font-size-body);
+    background: transparent;
+    color: var(--color-danger-text);
+    font: inherit;
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+    cursor: pointer;
+}
+
+.course-reset-button:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+}
+
+.course-reset-button:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+.course-reset-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.course-reset-button[hidden] {
+    display: none;
+}
+
+.course-certificate-page .certificate-reset-button {
+    align-self: center;
+    margin-top: var(--space-3);
 }
 
 .certificate-card { border: 1px solid var(--color-card-stroke); }
@@ -3846,10 +3897,11 @@ main h1 {
         font-weight: var(--font-weight-regular);
     }
 
-    .my-courses-page .course-progress-card .course-button {
-        width: min(100%, calc(var(--desktop-content-max-width) / 3));
-        align-self: center;
-        margin-top: auto;
+    .my-courses-page .course-progress-actions .course-button,
+    .my-courses-page .course-progress-actions .course-reset-button {
+        width: auto;
+        align-self: stretch;
+        margin-top: 0;
         min-height: var(--space-8);
         font-weight: var(--font-weight-regular);
     }
@@ -3926,13 +3978,6 @@ main h1 {
     .my-courses-page .resource-grid p {
         font-size: var(--font-size-caption);
         line-height: var(--line-height-caption);
-    }
-
-    .my-courses-page .revise-button {
-        width: min(100%, calc(var(--desktop-content-max-width) / 3));
-        align-self: center;
-        margin-top: auto;
-        min-height: var(--space-8);
     }
 
     .my-courses-page .certificate-card {
@@ -4909,6 +4954,10 @@ main h1 {
     height: var(--space-5);
 }
 
+[data-theme="dark"] .quiz-stepper-controls button img {
+    filter: brightness(0) invert(1);
+}
+
 .quiz-stepper-controls button:disabled {
     cursor: not-allowed;
     opacity: 0.6;
@@ -5156,6 +5205,7 @@ main h1 {
     .certificate-overview,
     .certificate-divider,
     .certificate-link,
+    .certificate-reset-button,
     .certificate-print-button {
         display: none !important;
     }

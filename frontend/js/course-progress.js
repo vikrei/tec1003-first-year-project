@@ -61,10 +61,6 @@ function showProgress(status) {
         element.hidden = !status.passed;
     });
 
-    document.querySelectorAll("[data-dashboard-progress-value]").forEach((element) => {
-        element.textContent = `${percent}% complete`;
-    });
-
     document.querySelectorAll("[data-dashboard-course-count]").forEach((element) => {
         element.textContent = status.step > 0 ? "1 started" : "0 started";
     });
@@ -163,19 +159,20 @@ if (intro) {
     })();
 }
 
-if (document.querySelector("[data-pie-chart-course], [data-dashboard-progress-card], [data-earned-course-certificate], [data-course-resume]")) {
+if (document.querySelector("[data-pie-chart-course], [data-dashboard-course-count], [data-dashboard-certificate-count], [data-earned-course-certificate], [data-course-resume]")) {
     loadProgress();
 }
 
-const reviseButton = document.querySelector(".revise-button");
-reviseButton?.addEventListener("click", async () => {
-    reviseButton.disabled = true;
-    try {
-        await resetCourse(COURSE);
-        clearDemoApprovals();
-        window.location.href = "learning-flow-introduction.html";
-    } catch (error) {
-        reviseButton.disabled = false;
-        window.alert(error.message);
-    }
+document.querySelectorAll("[data-course-reset]").forEach((resetButton) => {
+    resetButton.addEventListener("click", async () => {
+        resetButton.disabled = true;
+        try {
+            await resetCourse(COURSE);
+            clearDemoApprovals();
+            window.location.href = "learning-flow-introduction.html";
+        } catch (error) {
+            resetButton.disabled = false;
+            window.alert(error.message);
+        }
+    });
 });

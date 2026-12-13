@@ -28,7 +28,7 @@
         </a>
 
         <nav class="student-header-navigation" aria-label="Student navigation">
-            <a href="student-dashboard.html">Home</a>
+            <a href="student-dashboard.html">Dashboard</a>
             <a href="my-courses.html" aria-current="page">My Courses</a>
             <a href="courses.html">Course Catalogue</a>
         </nav>
@@ -100,11 +100,12 @@
 
                 </div>
 
-                <a href="learning-flow-introduction.html" class="course-button" data-course-resume>
-                    <img src="../assets/icons/caret-right.svg" alt="" aria-hidden="true"> Start Course
-                </a>
-
-                <p>Once the course is successfully finished, you can restart the course further down on this page.</p>
+                <div class="course-progress-actions">
+                    <a href="learning-flow-introduction.html" class="course-button" data-course-resume>
+                        <img src="../assets/icons/caret-right.svg" alt="" aria-hidden="true"> Start Course
+                    </a>
+                    <button type="button" class="course-reset-button" data-course-reset>Reset Course</button>
+                </div>
 
                 </div>
 
@@ -134,7 +135,7 @@
                 <div class="passed-intro">
                     <h3>Passed Courses</h3>
                     <p>A quick overview of the courses you’ve already completed.</p>
-                    <p>Feeling like you need to revise?<br>Just start the course over!</p>
+                    <p>To start again from the introduction, use Reset Course on the course card.</p>
                     <h4>Build Pie Charts with React</h4>
                 </div>
 
@@ -142,10 +143,6 @@
                     <div><span class="mini-icon" aria-hidden="true"><img src="../assets/icons/file-list.svg" alt=""></span><h3>Course Summary</h3><p>Completed all lessons and modules</p></div>
                     <div><span class="mini-icon" aria-hidden="true"><img src="../assets/icons/check-circle.svg" alt=""></span><h3>Repeat what you learned</h3></div>
                 </div>
-
-                <button type="button" class="revise-button">
-                    ⟳ Restart Course
-                </button>
 
             </article>
 
@@ -181,7 +178,7 @@
     </button>
 
     <nav class="bottom-navigation" aria-label="Student navigation">
-        <a href="student-dashboard.html">Home</a>
+        <a href="student-dashboard.html">Dashboard</a>
         <a href="my-courses.html" aria-current="page">My Courses</a>
         <a href="inbox.html">Inbox</a>
     </nav>
