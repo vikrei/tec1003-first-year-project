@@ -49,26 +49,21 @@
 }
 
 .theme-toggle::before {
-    content: "☀";
+    content: "";
     position: absolute;
     top: 50%;
     left: 2px;
     width: 16px;
     height: 16px;
-    display: grid;
-    place-items: center;
     border-radius: 50%;
-    background: var(--color-white);
-    color: var(--color-toggle-background);
-    font-size: 13px;
-    line-height: 1;
+    background: var(--color-white) url("../assets/icons/Light-Mode-Icon.svg") center / 14px 14px no-repeat;
     transform: translateY(-50%);
     transition: left 160ms ease, background-color 160ms ease;
 }
 
 .theme-toggle[aria-checked="true"]::before {
-    content: "☾";
     left: 26px;
+    background-image: url("../assets/icons/Dark-Mode-Moon.svg");
 }
 
 .theme-toggle:focus-visible {
